@@ -1,0 +1,16 @@
+check,value,detail
+US inventor weight matched to a county (city+state lookup),0.9938446294468598,
+US inventor weight matched to a CBSA,0.9779675264510351,
+weekly rows: US weight matched to a county,0.9562218851559601,
+PatentsView rows: lookup county = PatentsView county,0.9998033471841615,
+"overlap weeks, any rule, robotics_automation: in field per weekly XML / per PatentsView / both",1.0,482 / 482 / 482
+"overlap weeks, any rule, additive_mfg: in field per weekly XML / per PatentsView / both",1.0,164 / 164 / 164
+"overlap weeks, any rule, machine_tools_forming_joining: in field per weekly XML / per PatentsView / both",1.0,420 / 420 / 420
+"overlap weeks, any rule, material_handling: in field per weekly XML / per PatentsView / both",1.0,233 / 233 / 233
+"overlap weeks, any rule, semiconductor_fab: in field per weekly XML / per PatentsView / both",1.0,1080 / 1080 / 1080
+"overlap weeks, main rule, robotics_automation: in field per weekly XML / per PatentsView / both",1.0,278 / 278 / 278
+"overlap weeks, main rule, additive_mfg: in field per weekly XML / per PatentsView / both",1.0,66 / 66 / 66
+"overlap weeks, main rule, machine_tools_forming_joining: in field per weekly XML / per PatentsView / both",1.0,299 / 299 / 299
+"overlap weeks, main rule, material_handling: in field per weekly XML / per PatentsView / both",1.0,167 / 167 / 167
+"overlap weeks, main rule, semiconductor_fab: in field per weekly XML / per PatentsView / both",1.0,523 / 523 / 523
+overlap weeks: same priority date in weekly XML and PatentsView,0.9993223135625682,n=33939

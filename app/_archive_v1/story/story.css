@@ -1,0 +1,66 @@
+/* Story version (inserted by src/html_story.py after the dashboard's styles; reuses its :root tokens). Prefix: st- */
+.st-intro { padding: 36px 0 20px; max-width: 760px; }
+.st-kicker { font: 700 11px Nunito, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--terra); margin: 0 0 6px; }
+.st-title { font: 700 32px/1.2 Poppins, sans-serif; color: var(--navy); margin: 0 0 12px; }
+.st-lede { font-size: 17px; line-height: 1.55; color: var(--ink); margin: 0 0 10px; }
+.st-skip a { color: var(--grey); font-size: 13px; }
+
+.st-scrolly { display: grid; grid-template-columns: minmax(0, 35%) minmax(0, 1fr); gap: 36px; position: relative; }
+.st-steps { grid-column: 1; grid-row: 1; padding: 10vh 0 30vh; }
+.st-graphic { grid-column: 2; grid-row: 1; align-self: start; position: sticky; top: 4vh; height: 90vh; margin: 0;
+              display: flex; flex-direction: column; background: #fff; }
+.st-chart-head { display: flex; gap: 10px; align-items: baseline; min-height: 24px; }
+.st-chart-title { font: 700 15px/1.3 Poppins, sans-serif; color: var(--navy); }
+#st-chart { flex: 1 1 0; min-height: 0; overflow: hidden; transition: opacity .35s ease; }
+#st-chart.st-fading { opacity: .25; }
+.st-caption { font-size: 11px; line-height: 1.45; color: var(--grey); border-top: 1px solid var(--line); padding-top: 6px; margin-top: 4px; }
+.st-source { color: var(--grey-soft); }
+.st-source b, .st-caption b { color: var(--grey); }
+
+.st-step { min-height: 78vh; display: flex; align-items: center; opacity: .3; transition: opacity .35s ease; }
+.st-step.is-active { opacity: 1; }
+.st-card h2 { font: 700 20px/1.3 Poppins, sans-serif; color: var(--navy); margin: 0 0 10px; }
+.st-card p { font-size: 16px; line-height: 1.6; margin: 0 0 12px; }
+.st-card .wip { margin-left: 6px; vertical-align: 1px; }
+.st-num { font-weight: 700; color: var(--navy); }
+
+.st-btn { font: 700 12px Nunito, sans-serif; letter-spacing: .03em; color: var(--navy); background: #fff;
+          border: 1px solid var(--navy); border-radius: 3px; padding: 7px 14px; cursor: pointer; }
+.st-btn:hover, .st-btn:focus-visible { background: var(--card); }
+.st-btn-solid { background: var(--navy); color: #fff; }
+.st-btn-solid:hover, .st-btn-solid:focus-visible { background: #1d3a5c; }
+
+.st-find { border-top: 1px solid var(--navy); padding: 36px 0 28px; max-width: 760px; }
+.st-find h2, .st-dash-head h2 { font: 700 22px/1.3 Poppins, sans-serif; color: var(--navy); margin: 0 0 8px; }
+.st-find p { font-size: 15px; line-height: 1.55; }
+.st-search { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+.st-search input { flex: 1 1 280px; font: 15px Nunito, sans-serif; padding: 9px 12px; border: 1px solid var(--border); border-radius: 3px; }
+.st-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.st-msg { color: var(--terra); font-size: 13px; }
+.st-dash-head { border-top: 4px solid var(--navy); padding: 22px 0 0; margin-top: 12px; scroll-margin-top: 8px; }
+.st-dash-head p { color: var(--grey); margin: 0; }
+
+/* phone and narrow windows: chart sticky on top, steps scroll underneath */
+@media (max-width: 800px) {
+  .st-title { font-size: 25px; }
+  .st-lede { font-size: 15px; }
+  .st-scrolly { display: block; }
+  .st-graphic { top: 0; height: 54vh; z-index: 2; padding-top: 6px; box-shadow: 0 6px 8px -8px rgba(14, 39, 66, .35); }
+  .st-chart-title { font-size: 13px; }
+  .st-caption { font-size: 10px; }
+  .st-steps { position: relative; z-index: 1; padding: 4vh 0 30vh; }
+  .st-step { min-height: 62vh; align-items: flex-end; opacity: 1; }
+  .st-card { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; margin-bottom: 4vh; }
+  .st-card h2 { font-size: 17px; }
+  .st-card p { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #st-chart, .st-step { transition: none; }
+  #st-chart.st-fading { opacity: 1; }
+  html { scroll-behavior: auto; }
+}
+.st-graphic .wip[hidden] { display: none; }
+.st-sizekey { font-size: 11px; color: var(--ink); margin-top: 2px; }
+.st-sizekey b { display: block; font-size: 11px; }
+.st-sizekey svg { display: block; overflow: visible; }

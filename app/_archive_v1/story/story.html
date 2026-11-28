@@ -1,0 +1,92 @@
+<!-- Story markup (inserted by src/html_story.py before the dashboard's tab bar). Texts with ids are filled by story.js from the data. -->
+<section class="st" id="story" aria-label="Story">
+  <header class="st-intro">
+    <h1 class="st-title">Where is manufacturing innovation happening in the US?</h1>
+    <p class="st-lede">Money is flowing into chips, data centers and power. This page follows it into the patent record: where
+      invention tied to physical manufacturing happens, who is gaining ground, and whether it happens where things are made.
+      Scroll to read; the full dashboard is at the end.</p>
+    <p class="st-skip"><a href="#dashboard" data-explore="tab=map">Skip to the dashboard</a></p>
+  </header>
+
+  <div class="st-scrolly">
+    <figure class="st-graphic" aria-live="polite">
+      <div class="st-chart-head"><span class="st-chart-title" id="st-chart-title"></span><span class="wip" id="st-wip" hidden>Work in progress</span></div>
+      <div id="st-chart"></div>
+      <div class="st-sizekey" id="st-sizekey" hidden></div>
+      <figcaption class="st-caption"><span id="st-caveat"></span> <span class="st-source" id="st-source"></span></figcaption>
+    </figure>
+
+    <div class="st-steps">
+      <div class="st-step" data-step="h1"><div class="st-card">
+        <p class="st-kicker">The money</p>
+        <h2>Money in tech has turned physical: chips, data centers, power</h2>
+        <p id="st-t-h1"></p></div></div>
+      <div class="st-step" data-step="h2"><div class="st-card">
+        <p class="st-kicker">The build-out</p>
+        <h2>From chip plants to data centers</h2>
+        <p id="st-t-h2"></p></div></div>
+      <div class="st-step" data-step="h3"><div class="st-card">
+        <p class="st-kicker">The question</p>
+        <h2>Where are the capabilities the build-out needs?</h2>
+        <p id="st-t-h3b"></p>
+        <p id="st-t-h3c"></p></div></div>
+
+      <div class="st-step" data-step="s1a"><div class="st-card">
+        <p class="st-kicker">1 · Spread</p>
+        <h2>Manufacturing innovation is spread out</h2>
+        <p id="st-t-s1a"></p></div></div>
+      <div class="st-step" data-step="s1b"><div class="st-card">
+        <h2>Manufacturing inventions are less concentrated</h2>
+        <p id="st-t-s1b"></p></div></div>
+      <div class="st-step" data-step="s1c"><div class="st-card">
+        <h2>Software is heavily concentrated</h2>
+        <p id="st-t-s1c"></p></div></div>
+
+      <div class="st-step" data-step="s2"><div class="st-card">
+        <p class="st-kicker">2 · Concentration</p>
+        <h2>Critical technologies are not</h2>
+        <p id="st-t-s2"></p></div></div>
+
+      <div class="st-step" data-step="s3a"><div class="st-card">
+        <p class="st-kicker">3 · Who is gaining ground</p>
+        <h2 id="st-h-s3a"></h2><p id="st-t-s3a"></p>
+        <button class="st-btn" type="button" id="st-x-s3a">Explore this</button></div></div>
+      <div class="st-step" data-step="s3b"><div class="st-card">
+        <h2 id="st-h-s3b"></h2><p id="st-t-s3b"></p>
+        <button class="st-btn" type="button" id="st-x-s3b">Explore this</button></div></div>
+      <div class="st-step" data-step="s3c"><div class="st-card">
+        <h2 id="st-h-s3c"></h2><p id="st-t-s3c"></p>
+        <button class="st-btn" type="button" id="st-x-s3c">Explore this</button></div></div>
+      <div class="st-step" data-step="s3d"><div class="st-card">
+        <h2 id="st-h-s3d"></h2><p id="st-t-s3d"></p>
+        <button class="st-btn" type="button" id="st-x-s3d">Explore this</button></div></div>
+
+      <div class="st-step" data-step="s4"><div class="st-card">
+        <p class="st-kicker">4 · Invented vs. made <span class="wip">Work in progress</span></p>
+        <h2 id="st-h-s4"></h2><p id="st-t-s4"></p>
+        <button class="st-btn" type="button" data-explore="tab=made&amp;tech=3.1&amp;level=cbsa">Explore this</button></div></div>
+    </div>
+  </div>
+
+  <section class="st-find" id="st-find">
+    <p class="st-kicker">5 · Find your region</p>
+    <h2>What is your state or metro strong in?</h2>
+    <p>Type a state or a metro area to open its profile in the dashboard below.</p>
+    <div class="st-search">
+      <input type="text" id="st-region" list="st-regions" autocomplete="off" placeholder="e.g. Ohio, or Pittsburgh, PA" aria-label="State or metro area">
+      <datalist id="st-regions"></datalist>
+      <button class="st-btn st-btn-solid" type="button" id="st-go">Open profile</button>
+    </div>
+    <p class="st-msg" id="st-msg" hidden></p>
+    <div class="st-links">
+      <button class="st-btn" type="button" data-explore="tab=map">Map by technology</button>
+      <button class="st-btn" type="button" data-explore="tab=rank">Rankings</button>
+      <button class="st-btn" type="button" data-explore="tab=gain">Gaining ground</button>
+    </div>
+  </section>
+</section>
+<div class="st-dash-head" id="dashboard">
+  <p class="st-kicker">The full dashboard</p>
+  <h2>Explore every technology and region</h2>
+  <p id="st-dash-wait">Loading the dashboard data…</p>
+</div>

@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US Manufacturing Innovation Map</title>
+<!-- Template for app/index.html. Edit this file, then run: python3 -m src.html_app  (data is filled in there) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<style>
+  /* Punto Labs house style (estilo-punto-labs): navy + one terracotta accent, Poppins titles, Nunito body */
+  :root {
+    --navy: #0E2742; --terra: #92362A; --ink: #1A1F26; --grey: #52514E; --grey-soft: #8A8F98;
+    --line: #D8DCE3; --border: #C3C9D2; --card: #F7F8FA; --bg: #FFFFFF;
+    --blue: #2A6FBF; --terra-series: #A8432F;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Nunito, system-ui, sans-serif; font-size: 14px; }
+  .page { max-width: 1180px; margin: 0 auto; padding: 14px 24px 32px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .brand { font-family: Poppins, sans-serif; font-weight: 700; color: var(--navy); font-size: 13px; letter-spacing: .02em; }
+  .draft { font-size: 10px; font-weight: 700; color: var(--grey-soft); letter-spacing: .04em; text-align: right; }
+  nav { display: flex; gap: 22px; margin-top: 14px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  nav button { background: none; border: 0; padding: 8px 0; font: 700 12px Nunito, sans-serif; color: var(--grey-soft);
+               cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; letter-spacing: .02em; text-transform: uppercase; }
+  nav button.active { color: var(--navy); border-bottom-color: var(--terra); }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: flex-end; padding: 12px 0 10px; border-bottom: 1px solid var(--line); }
+  .f { display: flex; flex-direction: column; gap: 4px; }
+  .f > label, .f > span { font-size: 11px; font-weight: 700; color: var(--grey); }
+  select, input[type=text] { font: 13px Nunito, sans-serif; color: var(--ink); border: 1px solid var(--border); border-radius: 3px;
+                             padding: 5px 8px; background: #fff; min-width: 0; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 3px; overflow: hidden; }
+  .seg button { font: 13px Nunito, sans-serif; border: 0; background: #fff; color: var(--ink); padding: 5px 10px; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--border); }
+  .seg button.on { background: var(--navy); color: #fff; font-weight: 700; }
+  .seg button:disabled { color: var(--grey-soft); cursor: default; }
+  .check { display: flex; align-items: center; gap: 6px; font-size: 13px; padding-bottom: 6px; }
+  .check small { color: var(--grey-soft); }
+  .tab { display: none; } .tab.active { display: block; }
+  .tabfilters { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 14px 0 0; }
+  h1 { font: 700 22px/1.25 Poppins, sans-serif; color: var(--navy); margin: 18px 0 4px; }
+  .sub { font-size: 13px; color: var(--grey); margin: 0 0 8px; }
+  .rule { border: 0; border-top: 1px solid var(--navy); margin: 8px 0 12px; }
+  .chart { width: 100%; height: 560px; }
+  .chart.map { height: auto; aspect-ratio: 16 / 10; max-height: 640px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .cols .chart { height: 400px; }
+  h3 { font: 700 13px Nunito, sans-serif; color: var(--ink); margin: 4px 0 0; }
+  h3 + .sub { margin-top: 2px; }
+  .legendnote { font-size: 12px; color: var(--grey); margin: 6px 0 0; }
+  .mapwrap { position: relative; }
+  /* concentration card (Map), stat tiles (profile), interpretation lines */
+  .card { background: var(--card); border-left: 3px solid var(--navy); padding: 9px 14px; margin: 0 0 10px; font-size: 13px; line-height: 1.5; }
+  .card b { color: var(--navy); }
+  .card .warn { display: block; color: var(--terra); font-weight: 700; }
+  .card small { color: var(--grey-soft); }
+  .interp { font-size: 14px; color: var(--ink); margin: 8px 0 0; line-height: 1.5; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 10px 0 4px; }
+  .tile .v { font: 700 26px/1.1 Poppins, sans-serif; color: var(--navy); }
+  .tile .l { font-size: 12px; color: var(--grey); }
+  h2.find { font: 700 17px/1.3 Poppins, sans-serif; color: var(--navy); margin: 26px 0 2px; }
+  .wip { display: inline-block; font: 700 10px Nunito, sans-serif; letter-spacing: .05em; text-transform: uppercase;
+         color: var(--terra); border: 1px solid var(--terra); border-radius: 3px; padding: 1px 6px; vertical-align: middle; margin-left: 6px; }
+  .caveats { font-size: 12px; color: var(--grey); line-height: 1.55; margin: 10px 0 0; padding-left: 18px; }
+  .caveats li { margin-bottom: 2px; }
+  td.typ { white-space: nowrap; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; }
+  .chart.bars { height: auto; }
+  /* size key for the metro bubbles, drawn to the same scale as the map */
+  .sizekey { position: absolute; right: 4px; bottom: 6px; background: rgba(255,255,255,.92); padding: 6px 8px 4px;
+             font-size: 11px; color: var(--ink); pointer-events: none; }
+  .sizekey-static { position: static; display: inline-block; margin-top: 4px; }
+  .sizekey b { display: block; font-size: 12px; margin-bottom: 2px; }
+  .sizekey svg { display: block; overflow: visible; }
+  .note { font-size: 11px; color: var(--grey-soft); margin-top: 18px; line-height: 1.5; border-top: 1px solid var(--line); padding-top: 8px; }
+  .note b { color: var(--grey); }
+  /* house table: navy header, card-coloured stub, horizontal rules only, numbers right-aligned */
+  table { border-collapse: collapse; width: 100%; font-size: 12px; margin-top: 8px; border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy); }
+  th { background: var(--navy); color: #fff; font-weight: 700; text-align: left; padding: 5px 8px; }
+  td { padding: 4px 8px; border-bottom: 1px solid var(--line); }
+  td:first-child, th:first-child { width: 2.5em; }
+  td.stub { background: var(--card); font-weight: 700; }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.muted { color: var(--grey-soft); }
+  .tablewrap { overflow-x: auto; }
+  .placeholder { background: var(--card); border-left: 3px solid var(--navy); padding: 14px 16px; margin-top: 14px; max-width: 760px; line-height: 1.55; }
+  .about { max-width: 760px; line-height: 1.6; font-size: 14px; }
+  .about h2 { font: 700 15px Poppins, sans-serif; color: var(--navy); margin: 20px 0 4px; }
+  #loading { padding: 60px 0; color: var(--grey); }
+  @media (max-width: 760px) {
+    .page { padding: 10px 16px 24px; }
+    .cols { grid-template-columns: 1fr; }
+    .chart { height: 420px; }
+    .chart.map { height: auto; }
+    h1 { font-size: 18px; }
+  }
+</style>
+<style>
+  /* methodology tooltips: (i) button after a label, one shared tooltip */
+  .ginfo { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; margin: 0 0 0 5px; padding: 0;
+           border: 1px solid var(--grey-soft); border-radius: 50%; background: #fff; color: var(--grey); cursor: help;
+           font: italic 700 10px/1 Georgia, "Times New Roman", serif; vertical-align: 1px; flex: none; text-transform: none; letter-spacing: 0; }
+  .ginfo:hover, .ginfo:focus-visible, .ginfo[aria-expanded="true"] { border-color: var(--navy); color: #fff; background: var(--navy); outline: none; }
+  .ginfo:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--terra); }
+  .gtip { position: fixed; z-index: 1000; max-width: 300px; background: #fff; color: var(--ink); border: 1px solid var(--border);
+          border-top: 3px solid var(--navy); border-radius: 3px; box-shadow: 0 6px 18px rgba(14, 39, 66, .18); padding: 9px 12px 10px;
+          font: 400 12.5px/1.5 Nunito, sans-serif; text-align: left; text-transform: none; letter-spacing: 0; white-space: normal; }
+  .gtip b { display: block; font: 700 12.5px/1.3 Poppins, sans-serif; color: var(--navy); margin-bottom: 3px; }
+  .gaxis { position: absolute; z-index: 5; }
+  .ginfo-sample { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border: 1px solid var(--grey-soft);
+                  border-radius: 50%; color: var(--grey); font: italic 700 10px/1 Georgia, serif; vertical-align: 1px; }
+  .glossary dt { font: 700 13px Poppins, sans-serif; color: var(--navy); margin-top: 12px; }
+  .glossary dd { margin: 2px 0 0; font-size: 13px; line-height: 1.55; max-width: 760px; }
+</style>
+<script>
+// ---------- methodology glossary (one source for the dashboard, the story page and the About tab) ----------
+// Numbers come from src/config.py and the data (V = D.meta.glossary, built by src/html_app.py glossary_values()).
+function puntoGlossary(V) {
+  return {
+    patents: ["Patents", "Granted US patents by where their inventors live. A patent with several inventors is split equally among them: a patent with 2 inventors in Boston and 2 in Austin counts 0.5 for each metro. Inventors abroad keep their share, so US totals are a little below the number of patents."],
+    share_us: ["Share of US patents", "The region's slice of all US patents in this technology. 10% means one in ten US patents in this technology comes from inventors in this region."],
+    share_region: ["Share of the region's patents", "How much of the region's own patenting is in this technology. 10% means one in ten of the region's patents is in this technology."],
+    lq: ["Specialization (LQ)", "How much more (or less) the region focuses on this technology than the US as a whole. LQ = the technology's share of the region's patents ÷ its share of all US patents. Above 1 = more specialized than the US average (2 = twice as focused); below 1 = less. A large region can have many patents in a technology and still an LQ below 1, if it patents even more in other things."],
+    grey: [`Fewer than ${V.min_patents} patents (grey)`, "Too few patents for a reliable specialization: one patent more or less would swing the LQ a lot. Shown in grey and left out of rankings."],
+    pooled: ["Pooled years", "When you select several years, patents are added up first and shares and LQ are computed on the total, so big years count more than small ones."],
+    geography: ["Geography", `States; counties; metro areas = Census metropolitan and micropolitan areas (2023 definitions). Patents from rural counties outside any metro area (about ${V.rural_share}) are not in metro-level numbers.`],
+    techlevel: ["Technology level", "Category: 8 broad areas. Subcategory: 38 technologies. Both come from our taxonomy, built on the World Intellectual Property Organization's technology classification and adjusted with the US Critical and Emerging Technologies list. Each patent belongs to one category and one subcategory. Strategic tech (CET tags): see below."],
+    cet: ["Strategic tech (CET tags)", "Technologies from the US Critical and Emerging Technologies list that the subcategories can't isolate, such as AI, quantum or cybersecurity. A patent gets a tag if any of its technology codes matches our rules, so it can have several tags or none, and tags don't add up to the total. Tags come from patent codes only, so rare technologies are undercounted. Draft, under review."],
+    counting: ["Counting rule", "Main CPC code: each patent counts in the technology of its first listed code (CPC = the Cooperative Patent Classification used by patent offices). All codes (fractional): the patent is split across all the technologies its codes cover. Counties use the main code only."],
+    years: ["Filing years", `The year the patent application was filed, which is closer to when the invention happened than the grant year. Years marked * (${V.incomplete_from} and later) are incomplete: patents take 2–3 years to be granted, so many filed in those years aren't in the data yet.`],
+    mfg: ["Manufacturing filter", "Keeps patents tied to physical production. Flag Yes: products, manufacturing processes or production equipment. Yes + Partial: also methods or software applied to physical things. Weighted by manufacturing intensity: every patent counts in proportion to how many of its codes are manufacturing-related. The flag is provisional and under review."],
+    conc: ["Concentration card (top 5 metros, metros for half)", `How concentrated the technology is: the share of patents in metro areas held by the 5 largest metros, and the smallest number of metros that together hold half. Fixed period (${V.concentration_years}), all patents; it doesn't change with the filters.`],
+    bubble: ["Bubble map (metros)", `Bubble size = number of patents; colour = specialization (LQ): blue above the US average, terracotta below, grey = fewer than ${V.min_patents} patents.`],
+    who: ["Who patents here", `The patent owners (assignees) in this region and technology, ${V.assignee_years}. Patents are split among inventors and among owners. Kind (company, university or research hospital, government, individual) is assigned from the owner's name and may contain errors. Patents with no owner belong to their inventors and count as "individual".`],
+    top3: ["Top 3 owners' share", "The share of the region's patents in this technology held by its three largest owners. High = the region depends on a few organizations."],
+    share_change: ["Share change (points)", `The change in the region's share of US patents in this technology between ${V.window_before} and ${V.window_after}, in percentage points. +2 means its share went from, say, 5% to 7%. Shares within a technology add up to 100%, so one region's gain is others' loss.`],
+    why_years: ["Why these years", `Two 3-year periods are compared because single years are noisy. Filing years after ${V.last_after_year} are left out because many of those patents aren't granted yet. Regions with fewer than ${V.min_patents_change} patents in either period are hidden.`],
+    tiers: ["Top 5 / next 15 / everywhere else", "How patents in metro areas are spread: the share in the 5 largest metros, the next 15, and all other metros. A long \"everywhere else\" bar means the technology is spread across the country."],
+    production: ["Production (establishments)", `Manufacturing sites (plants, workshops, fabs) in the industries linked to this technology, from Census County Business Patterns, ${V.production_years}. Each site counts as one, whatever its size, so a small workshop and a large factory weigh the same. Census doesn't publish some small cells; those count as zero ("no published plants").`],
+    industry_match: ["Industry match", "Which manufacturing industries (NAICS codes) count as production of each technology. A draft under review; some industries are broader than the technology."],
+    lq_both: ["Patent LQ / Production LQ", "Specialization on each side. Patent LQ compares the technology's share of the region's patents with the US share. Production LQ compares its share of the region's manufacturing sites with the US share. Above 1 = more specialized than average."],
+    types: ["Types", "Integrated: specialized in both inventing and making (both LQs above 1). Invents more than it makes: specialized only in patents. Makes more than it invents: specialized only in production. Neither: not specialized in either, though a large region can still have many patents or plants."],
+    overlap: ["Overlap index", "How much invention and production happen in the same places, from 0 (completely different places) to 1 (same places, in the same proportions). It adds up, region by region, the smaller of its share of US patents and its share of US production."],
+    capex: ["Capital expenditure", "Money companies spend on long-lived assets (data centers, servers, chips, buildings), from their annual filings to the US Securities and Exchange Commission. Guidance = what companies say they plan to spend, not actual spending."],
+    construction: ["Construction spending", "The value of construction work done each month, at a seasonally adjusted annual rate: what a full year would total at that month's pace (Census, Value of Construction Put in Place). It covers buildings, not the equipment inside them."],
+  };
+}
+let GLOSSARY = {};
+// gi("lq") -> the (i) button HTML to put after a label
+function gi(key) {
+  const t = (GLOSSARY[key] || [key])[0].replace(/"/g, "&quot;");
+  return `<button type="button" class="ginfo" data-g="${key}" aria-label="What is this: ${t}" aria-describedby="gtip" aria-expanded="false">i</button>`;
+}
+function glossaryHTML() {   // About tab: every entry, alphabetical
+  return `<dl class="glossary">` + Object.values(GLOSSARY).slice().sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([t, x]) => `<dt>${t}</dt><dd>${x}</dd>`).join("") + `</dl>`;
+}
+// axisInfo("v-chart", {x: "lq_both", y: "lq_both"}): (i) buttons after Plotly axis titles, re-placed on every redraw
+function axisInfo(id, keys) {
+  const gd = document.getElementById(id); if (!gd) return;
+  gd._gkeys = keys;
+  const place = () => {
+    gd.querySelectorAll(":scope > .gaxis").forEach(b => b.remove());
+    const box = gd.getBoundingClientRect();
+    for (const ax of ["x", "y"]) {
+      const k = (gd._gkeys || {})[ax]; if (!k) continue;
+      const t = gd.querySelector(`.g-${ax}title text`) || gd.querySelector(`.${ax}title`); if (!t || !t.textContent) continue;
+      const r = t.getBoundingClientRect(), w = document.createElement("span");
+      w.className = "gaxis"; w.innerHTML = gi(k);
+      if (ax === "x") { w.style.left = (r.right - box.left + 1) + "px"; w.style.top = (r.top - box.top + (r.height - 15) / 2) + "px"; }
+      else { w.style.left = (r.left - box.left + (r.width - 15) / 2 - 5) + "px"; w.style.top = Math.max(0, r.top - box.top - 19) + "px"; }
+      gd.appendChild(w);
+    }
+  };
+  if (getComputedStyle(gd).position === "static") gd.style.position = "relative";
+  if (!gd._gbound && gd.on) { gd.on("plotly_afterplot", place); gd._gbound = true; }
+  requestAnimationFrame(place);
+}
+// <i data-gi="key"></i> placeholders in static markup become (i) buttons
+function glossaryFill(root) { (root || document).querySelectorAll("i[data-gi]").forEach(el => { el.outerHTML = gi(el.dataset.gi); }); }
+function glossaryInit(V) {
+  GLOSSARY = puntoGlossary(V || {});
+  if (window._gwired) return;
+  window._gwired = true;
+  const tip = document.createElement("div");
+  tip.id = "gtip"; tip.className = "gtip"; tip.setAttribute("role", "tooltip"); tip.hidden = true;
+  document.body.appendChild(tip);
+  let owner = null, pinned = false;
+  const show = (btn, pin) => {
+    const e = GLOSSARY[btn.dataset.g]; if (!e) return;
+    if (owner && owner !== btn) owner.setAttribute("aria-expanded", "false");
+    owner = btn; pinned = !!pin; btn.setAttribute("aria-expanded", "true");
+    tip.innerHTML = `<b>${e[0]}</b>${e[1]}`; tip.hidden = false;
+    const r = btn.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    const w = Math.min(300, vw - 16); tip.style.maxWidth = w + "px";
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(r.left - 10, vw - tw - 8)) + "px";
+    tip.style.top = (r.bottom + 6 + th > vh && r.top - 6 - th > 0 ? r.top - 6 - th : r.bottom + 6) + "px";
+  };
+  const hide = () => { tip.hidden = true; pinned = false; if (owner) owner.setAttribute("aria-expanded", "false"); owner = null; };
+  const btnOf = e => e.target.closest && e.target.closest(".ginfo");
+  document.addEventListener("mouseover", e => { const b = btnOf(e); if (b && !pinned) show(b, false); });
+  document.addEventListener("mouseout", e => { const b = btnOf(e); if (b && b === owner && !pinned) hide(); });
+  document.addEventListener("focusin", e => { const b = btnOf(e); if (b) show(b, pinned && b === owner); });
+  document.addEventListener("focusout", e => { const b = btnOf(e); if (b && b === owner && !pinned) hide(); });
+  document.addEventListener("click", e => {
+    const b = btnOf(e);
+    if (b) { e.preventDefault(); e.stopPropagation(); if (pinned && b === owner) hide(); else show(b, true); return; }
+    if (!tip.hidden && !tip.contains(e.target)) hide();
+  }, true);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !tip.hidden) { const o = owner; hide(); if (o) o.focus(); } });
+  // close a tooltip whose button was redrawn away (e.g. the story moved to another step)
+  window.glossaryHideDetached = () => { if (!tip.hidden && (!owner || !owner.isConnected)) hide(); };
+  window.addEventListener("scroll", () => { if (!tip.hidden && !pinned) hide(); }, { passive: true });
+}
+</script>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <div class="brand">PUNTO LABS · Innovation agenda</div>
+    <div class="draft">DRAFT. PLEASE DO NOT DISTRIBUTE.</div>
+  </div>
+  <nav id="nav">
+    <button data-tab="map" class="active">Map</button>
+    <button data-tab="profile">Regional profile</button>
+    <button data-tab="rank">Rankings</button>
+    <button data-tab="gain">Gaining ground</button>
+    <button data-tab="find">Findings</button>
+    <button data-tab="made">Invented vs. made <span class="wip" style="font-size:8px;padding:0 4px;margin-left:2px">WIP</span></button>
+    <button data-tab="gap">Research vs. patents</button>
+    <button data-tab="about">About &amp; feedback</button>
+  </nav>
+
+  <div class="filters" id="filters">
+    <div class="f"><span>Geography<i data-gi="geography"></i></span>
+      <div class="seg" id="f-level">
+        <button data-v="state" class="on">States</button><button data-v="cbsa">Metro areas</button><button data-v="county">Counties</button>
+      </div></div>
+    <div class="f"><label for="f-techlevel">Technology level<i data-gi="techlevel"></i><i data-gi="cet"></i></label>
+      <select id="f-techlevel">
+        <option value="category">Category (8)</option><option value="subcategory">Subcategory (38)</option><option value="cet">Strategic tech (CET tags)</option>
+      </select></div>
+    <div class="f"><span>Counting rule<i data-gi="counting"></i></span>
+      <div class="seg" id="f-counting"><button data-v="main" class="on">Main CPC code</button><button data-v="fractional">All codes (fractional)</button></div></div>
+    <div class="f"><span>Filing years<i data-gi="years"></i><i data-gi="pooled"></i></span>
+      <div style="display:flex;gap:6px;align-items:center"><select id="f-y0"></select><span>to</span><select id="f-y1"></select></div></div>
+    <div class="f" id="f-mfg-wrap"><label for="f-mfg">Manufacturing filter <small style="font-weight:400;color:var(--grey-soft)">(provisional flag)</small><i data-gi="mfg"></i></label>
+      <select id="f-mfg">
+        <option value="all">All patents</option><option value="yes">Manufacturing-related (flag Yes)</option>
+        <option value="yespartial">Flag Yes + Partial</option><option value="weighted">Weighted by manufacturing intensity</option>
+      </select></div>
+  </div>
+
+  <div id="loading">Loading data…</div>
+
+  <!-- Map -->
+  <section class="tab active" id="tab-map">
+    <div class="tabfilters">
+      <div class="f"><label for="m-tech">Technology</label><select id="m-tech"></select></div>
+      <div class="f"><label for="m-measure">Measure<span id="m-measure-gi"></span></label><select id="m-measure"></select></div>
+    </div>
+    <h1 id="m-title"></h1><p class="sub" id="m-sub"></p><hr class="rule">
+    <div class="card" id="m-card" hidden></div>
+    <div class="mapwrap"><div class="chart map" id="m-chart"></div><div class="sizekey" id="m-sizekey" hidden></div></div>
+    <p class="legendnote" id="m-legend"></p>
+    <div class="note" id="m-note"></div>
+  </section>
+
+  <!-- Regional profile -->
+  <section class="tab" id="tab-profile">
+    <div class="tabfilters">
+      <div class="f" style="min-width:320px;flex:1;max-width:460px"><label for="p-region">Region (type to search)</label>
+        <input type="text" id="p-region" list="p-regions" autocomplete="off"><datalist id="p-regions"></datalist></div>
+      <div class="f"><label for="p-tech">Technology (for "Who patents here")</label><select id="p-tech"></select></div>
+    </div>
+    <h1 id="p-title"></h1><p class="sub" id="p-sub"></p><hr class="rule">
+    <div class="cols">
+      <div><h3>Where is it specialized?</h3><p class="sub">Each dot is a technology. Labels on the five most specialized with at least 20 patents.</p><div class="chart" id="p-scatter"></div></div>
+      <div><h3>Patents per filing year</h3><p class="sub" id="p-trend-sub"></p><div class="chart" id="p-trend"></div></div>
+    </div>
+    <div class="tablewrap"><table id="p-table"></table></div>
+    <h2 class="find" id="p-asg-title"></h2><p class="sub" id="p-asg-sub"></p>
+    <div class="tiles" id="p-tiles"></div>
+    <div class="tablewrap"><table id="p-asg"></table></div>
+    <div class="note" id="p-note"></div>
+  </section>
+
+  <!-- Rankings -->
+  <section class="tab" id="tab-rank">
+    <div class="tabfilters">
+      <div class="f"><label for="r-tech">Technology</label><select id="r-tech"></select></div>
+      <div class="f"><label for="r-by">Rank by</label><select id="r-by"></select></div>
+    </div>
+    <h1 id="r-title"></h1><p class="sub" id="r-sub"></p><hr class="rule">
+    <div class="tablewrap"><table id="r-table"></table></div>
+    <div class="note" id="r-note"></div>
+  </section>
+
+  <!-- Gaining ground -->
+  <section class="tab" id="tab-gain">
+    <div class="tabfilters">
+      <div class="f"><label for="g-tech">Technology</label><select id="g-tech"></select></div>
+      <div class="f"><span>Level</span><div class="seg" id="g-level"><button data-v="state">States</button><button data-v="cbsa" class="on">Metro areas</button></div></div>
+    </div>
+    <h1 id="g-title"></h1><p class="sub" id="g-sub"></p><hr class="rule">
+    <div class="chart bars" id="g-chart"></div>
+    <p class="interp" id="g-interp"></p>
+    <p class="legendnote" id="g-caveat"></p>
+    <div class="tablewrap"><table id="g-table"></table></div>
+    <div class="note" id="g-note"></div>
+  </section>
+
+  <!-- Findings -->
+  <section class="tab" id="tab-find">
+    <h1>Manufacturing innovation is spread out; critical technologies are not</h1><p class="sub" id="f-sub"></p><hr class="rule">
+    <h2 class="find" id="f1-title"></h2><p class="interp" id="f1-interp"></p>
+    <div class="chart bars" id="f1-chart"></div>
+    <p class="legendnote" id="f1-caveat"></p>
+    <h2 class="find" id="f2-title"></h2><p class="interp" id="f2-interp"></p>
+    <div class="chart bars" id="f2-chart"></div>
+    <p class="legendnote" id="f2-caveat"></p>
+    <div class="note" id="f-note"></div>
+  </section>
+
+  <!-- Invented vs. made (co-location; work in progress) -->
+  <section class="tab" id="tab-made">
+    <div class="tabfilters">
+      <div class="f"><label for="v-tech" id="v-tech-label">Technology</label><select id="v-tech"></select></div>
+      <div class="f"><span>Level</span><div class="seg" id="v-level"><button data-v="state">States</button><button data-v="cbsa" class="on">Metro areas</button></div></div>
+    </div>
+    <h1 id="v-title"></h1><p class="sub"><span id="v-sub"></span><span class="wip">Work in progress</span></p><hr class="rule">
+    <div class="mapwrap"><div class="chart" id="v-chart" style="height:560px"></div><div class="sizekey sizekey-static" id="v-sizekey" hidden></div></div>
+    <p class="interp" id="v-interp"></p>
+    <ul class="caveats" id="v-caveats"></ul>
+    <h2 class="find">Regions by type<i data-gi="types"></i></h2><p class="sub">Up to 8 per type, largest first. Regions with fewer than 20 patents and fewer than 3 establishments are left out.</p>
+    <div class="tablewrap"><table id="v-table"></table></div>
+    <div class="note" id="v-note"></div>
+  </section>
+
+  <!-- Research vs patents -->
+  <section class="tab" id="tab-gap">
+    <h1>Research vs. patents is the next layer</h1><p class="sub">Coming next</p><hr class="rule">
+    <div class="placeholder">OpenAlex publications mapped to the same taxonomy, to compare where the research is (the lab)
+      with where the patents are (the workshop) and, later, manufacturing jobs (the factory).
+      For each technology: regions on a scatter of share of US papers vs. share of US patents.</div>
+  </section>
+
+  <!-- About -->
+  <section class="tab" id="tab-about">
+    <h1>Where manufacturing-related innovation happens in the US</h1><p class="sub">Work in progress, shared to collect feedback</p><hr class="rule">
+    <div class="about">
+      <h2>What this shows</h2>
+      <p>Granted US utility patents by where their inventors live, by technology. Each patent is split equally among its
+        inventors (fractional counting); inventors abroad keep their share, so US totals are smaller than patent counts.</p>
+      <h2>Technology</h2>
+      <p>Punto Labs taxonomy: 8 categories and 38 subcategories, built on WIPO's technology concordance and adjusted with the
+        US Critical and Emerging Technologies list. A patent's technology is its first CPC code (section Y dropped);
+        "All codes (fractional)" spreads it over all its codes instead. Strategic-tech (CET) tags are an overlay: a patent can
+        have several, and they are not part of the totals.</p>
+      <h2>Measures</h2>
+      <p><b>Share of US patents</b>: the region's share of all US patents in the technology. <b>Specialization (LQ)</b>: the
+        technology's share of the region's patents divided by its share nationally; above 1 means more specialized than the
+        US average. Years are pooled before shares and LQs are computed. Regions with fewer than 20 patents are left out of
+        rankings and LQ maps.</p>
+      <h2>Time</h2>
+      <p>Filing year. Patents take 2–3 years to be granted, so the most recent filing years are still filling up and look smaller than they will.</p>
+      <h2>Gaining ground, concentration, who patents</h2>
+      <p><b>Gaining ground</b> compares two pooled windows of filing years (2015–2017 vs. 2019–2021): the change in a region's
+        share of US patents in a technology, in percentage points. Later filing years are left out because many of those
+        patents are not granted yet. Regions with fewer than 20 patents in either window are hidden.
+        <b>Concentration</b> (metros, filing years 2017–2021, main code): share of patents in US metro areas held by the top 5 metros and the number of
+        metros that together hold half. <b>Who patents here</b>: patent owners (assignees) for 2017–2021, classified as company,
+        university or research hospital, government, or individual by name patterns that are still being checked.</p>
+      <h2>What is provisional</h2>
+      <p>The <b>manufacturing flag</b> (every CPC code inherits the flag of its WIPO technology field, with a few corrections; under
+        review). <b>Strategic-tech (CET) tags</b> come from CPC rules only; a text classifier will add patents that the codes miss
+        (hypersonics, for example, has too few patents to show today). The <b>assignee classification</b> is pattern-based.
+        The <b>industry match</b> behind "Invented vs. made" (technologies to manufacturing industries) is a draft under review,
+        so that tab is marked work in progress.</p>
+      <h2>Glossary</h2>
+      <p>What every measure, filter and label in this app means. The same texts open from the <span class="ginfo-sample" aria-hidden="true">i</span> buttons next to each term.</p>
+      <div id="a-glossary"></div>
+      <h2>Tell us what's useful or wrong</h2>
+      <p>Feedback form: <i>link to come</i>.</p>
+    </div>
+    <div class="note" id="a-note"></div>
+  </section>
+</div>
+
+<script id="data-b64" type="application/octet-stream">__DATA_B64__</script>
+<script id="counties-b64" type="application/octet-stream">__COUNTIES_B64__</script>
+<script>
+"use strict";
+// ---------- palette (estilo-punto-labs) ----------
+const C = { navy: "#0E2742", terra: "#92362A", ink: "#1A1F26", grey: "#52514E", greySoft: "#8A8F98",
+            line: "#D8DCE3", border: "#C3C9D2", card: "#F7F8FA", blue: "#2A6FBF", terraS: "#A8432F",
+            noData: "#D8DCE3" };
+const SEQ = ["#95BAE4", "#6E9CD2", "#4579BC", "#215699", "#0C3468"];
+const SEQ_SCALE = SEQ.map((c, i) => [i / (SEQ.length - 1), c]);
+// LQ: diverging on log2 around 1, capped 0.25-4. Terracotta below the US average, blue above, light neutral at 1.
+const LQ_TICKS = [0.25, 0.5, 1, 2, 4];
+const LQ_SCALE = [[0, C.terraS], [0.5, "#F2F3F5"], [1, C.blue]];
+let MIN_PATENTS = 20;   // set from D.meta.glossary (src/config.py MIN_PATENTS) on load
+const FONT = { family: "Nunito, sans-serif", size: 12, color: C.ink };
+const PLOT_CFG = { displayModeBar: false, responsive: true };
+
+const MEASURES = { patents: "Patents (fractional count)", share_us: "Share of US patents in this technology",
+                   lq: "Specialization (location quotient)", share_region: "Share of the region's patents" };
+const LEVEL_NOUN = { state: ["state", "states"], cbsa: ["metro area", "metro areas"], county: ["county", "counties"] };
+const TL_NOUN = { category: "category", subcategory: "subcategory", cet: "strategic-tech tag" };
+
+let D = null, COUNTIES = null;
+const S = { tab: "map", level: "state", techLevel: "category", counting: "main", y0: null, y1: null, mfg: "all",
+            mapTech: null, measure: "patents", region: {}, rankTech: null, rankBy: "lq", profTech: null,
+            gainTech: null, gainLevel: "cbsa", madeTech: null, madeLevel: "cbsa" };
+const MFG_LABEL = { all: "", yes: "manufacturing-related (flag Yes)", yespartial: "manufacturing flag Yes or Partial",
+                    weighted: "weighted by manufacturing intensity" };
+const mfgOn = () => S.mfg !== "all";
+
+// ---------- unpack embedded data ----------
+async function unpack(id) {
+  const b64 = document.getElementById(id).textContent.trim();
+  const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const stream = new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return JSON.parse(await new Response(stream).text());
+}
+
+// ---------- helpers ----------
+const $ = id => document.getElementById(id);
+const log2 = Math.log2;
+const clip = (x, a, b) => Math.max(a, Math.min(b, x));
+const fmtN = x => x >= 100 ? Math.round(x).toLocaleString("en-US") : x.toFixed(1);
+const fmtPct = (x, d) => (100 * x).toFixed(d === undefined ? (x < 0.01 ? 2 : 1) : d) + "%";
+const fmtLQ = x => isFinite(x) ? x.toFixed(2) : "–";
+const yearsLabel = () => S.y0 === S.y1 ? `${S.y0}` : `${S.y0}–${S.y1}`;
+// counting rules not embedded for a level (counties: main code only, to keep the file small)
+const noFrac = () => ((D.meta.skip_cells || {})[S.level] || []).indexOf("fractional") >= 0;
+const countingKey = () => S.techLevel === "cet" ? "any" : (noFrac() ? "main" : S.counting);
+const techList = () => D.techs[S.techLevel];
+const incompleteSel = () => S.y1 >= D.meta.incomplete_from;
+
+// Pool the selected years, then compute shares and LQ (never average yearly LQs).
+let poolCache = {};
+function pool() {
+  const key = [S.level, S.techLevel, countingKey(), S.y0, S.y1, S.mfg].join("|");
+  if (poolCache[key]) return poolCache[key];
+  const L = D.levels[S.level], nR = L.ids.length, nT = techList().length, years = D.meta.years, nY = years.length;
+  const yi0 = years.indexOf(S.y0), yi1 = years.indexOf(S.y1), K = D.meta.stride;
+  const pat = new Float64Array(nR * nT), byYear = new Float64Array(nR * nY);
+  const flat = L.cells[`${S.techLevel}|${countingKey()}`] || [];
+  // value per cell: patents [3], flag Yes [4], Partial [5], intensity-weighted [6]
+  const val = { all: i => flat[i + 3], yes: i => flat[i + 4], yespartial: i => flat[i + 4] + flat[i + 5], weighted: i => flat[i + 6] }[S.mfg];
+  for (let i = 0; i < flat.length; i += K) {
+    const r = flat[i], t = flat[i + 1], y = flat[i + 2], p = val(i);
+    if (S.techLevel !== "cet") byYear[r * nY + y] += p;          // per-year totals for the profile trend
+    if (y >= yi0 && y <= yi1) pat[r * nT + t] += p;
+  }
+  const regTot = new Float64Array(nR);
+  let usTot = 0;
+  for (let r = 0; r < nR; r++) {
+    for (let y = yi0; y <= yi1; y++) regTot[r] += L.totals[r * nY + y];
+    usTot += regTot[r];
+  }
+  const usTech = new Float64Array(nT);
+  for (let r = 0; r < nR; r++) for (let t = 0; t < nT; t++) usTech[t] += pat[r * nT + t];
+  const res = { nR, nT, pat, regTot, usTot, usTech, byYear,
+    get(r, t) {
+      const p = pat[r * nT + t], sr = regTot[r] ? p / regTot[r] : 0, su = usTech[t] ? p / usTech[t] : 0;
+      return { patents: p, share_region: sr, share_us: su, lq: usTech[t] && regTot[r] ? sr / (usTech[t] / usTot) : NaN };
+    } };
+  poolCache = { [key]: res };
+  return res;
+}
+
+function rowsForTech(t) {
+  const P = pool(), L = D.levels[S.level], out = [];
+  for (let r = 0; r < P.nR; r++) {
+    const v = P.get(r, t);
+    if (v.patents > 0) out.push(Object.assign({ r, name: L.names[r], id: L.ids[r] }, v));
+  }
+  return out;
+}
+
+function noteHTML() {
+  const inc = incompleteSel() ? ` Filing years from ${D.meta.incomplete_from} are incomplete: many of those patents have not been granted yet.` : "";
+  const mfg = { all: "", yes: " Manufacturing-related = main CPC code flagged \"Yes\" (provisional flag, pending review).",
+                yespartial: " Manufacturing filter = main CPC code flagged \"Yes\" or \"Partial\" (provisional flag, pending review).",
+                weighted: " Each patent weighted by its manufacturing intensity: share of its CPC codes flagged Yes (Partial counts half; provisional flag)." }[S.mfg];
+  return `<b>Source:</b> USPTO PatentsView, granted utility patents (grants 2015–2025); Punto Labs technology taxonomy; Census CBSA 2023 delineation and county boundaries. ` +
+    `<b>Notes:</b> inventor location, each patent split equally among its inventors; ${S.techLevel === "cet" ? "CET tags from CPC rules (a patent can have several)" : S.counting === "main" ? "technology = first CPC code" : "technology spread over all CPC codes"}; ` +
+    `filing years ${yearsLabel()} pooled before computing shares and LQ.${inc}${mfg} Data built ${D.meta.built}.`;
+}
+
+function fillTechSelect(sel, cur) {
+  const list = techList();
+  sel.innerHTML = list.map(([c, n]) => `<option value="${c}">${S.techLevel === "cet" ? n : c + " " + n}</option>`).join("");
+  const keep = list.find(x => x[0] === cur);
+  sel.value = keep ? cur : list[0][0];
+  return sel.value;
+}
+const techIdx = code => techList().findIndex(x => x[0] === code);
+const techName = code => (techList().find(x => x[0] === code) || [code, code])[1];
+// Short region name for titles (titles stay on one line): "Albany-Schenectady-Troy, NY" -> "Albany, NY"
+function shortName(name) {
+  if (S.level !== "cbsa") return name;
+  const [places, states] = name.split(", ");
+  return places.split("-")[0] + (states ? ", " + states.split("-")[0] : "");
+}
+
+function geoLayout(extra) {
+  return Object.assign({ font: FONT, margin: { l: 0, r: 0, t: 0, b: 0 }, paper_bgcolor: "#fff",
+    geo: { scope: "usa", showland: true, landcolor: C.card, subunitcolor: "#fff", countrycolor: C.border,
+           showlakes: false, bgcolor: "#fff" },
+    hoverlabel: { font: { family: "Nunito, sans-serif", size: 12 }, bgcolor: "#fff", bordercolor: C.border } }, extra || {});
+}
+const lqColorbar = { title: { text: "LQ", font: FONT }, tickvals: LQ_TICKS.map(log2), ticktext: LQ_TICKS.map(String),
+                     thickness: 12, len: 0.6, outlinewidth: 0, tickfont: FONT };
+const seqColorbar = title => ({ title: { text: title, font: FONT }, thickness: 12, len: 0.6, outlinewidth: 0, tickfont: FONT });
+
+// ---------- Map ----------
+// Bubble-size key: three round patent counts drawn with plotly's own area scaling
+// (sizemode "area": radius = sqrt(value / 2 / sizeref)), so the circles match the map.
+function drawSizeKey(maxP, sizeref, id) {
+  id = id || "m-sizekey";
+  const step = Math.pow(10, Math.floor(Math.log10(maxP)));
+  const top = [5, 2, 1].map(k => k * step).find(v => v <= maxP) || step;
+  const rad = v => Math.max(Math.sqrt(v / 2 / sizeref), 1.5);
+  // keep a smaller circle only if its label sits at least 12 px below the previous one
+  const vals = [top];
+  for (const v of [top / 10, top / 100]) if (v >= 1 && 2 * (rad(vals[vals.length - 1]) - rad(v)) >= 12) vals.push(v);
+  const R = rad(vals[0]), w = 2 * R + 70, h = 2 * R + 4;
+  // nested circles sharing a baseline, labels to the right with a leader line
+  const parts = vals.map(v => {
+    const r = rad(v), cy = h - 2 - r, ty = h - 2 - 2 * r;
+    return `<circle cx="${R + 1}" cy="${cy}" r="${r}" fill="none" stroke="${C.greySoft}" stroke-width="1"/>` +
+           `<line x1="${R + 1}" y1="${ty}" x2="${2 * R + 10}" y2="${ty}" stroke="${C.border}" stroke-width="1"/>` +
+           `<text x="${2 * R + 13}" y="${ty + 4}" font-family="Nunito, sans-serif" font-size="11" fill="${C.ink}">${v.toLocaleString("en-US")}</text>`;
+  }).join("");
+  $(id).innerHTML = `<b>Patents</b><svg width="${w}" height="${h}">${parts}</svg>`;
+  $(id).hidden = false;
+}
+function renderMap() {
+  S.mapTech = fillTechSelect($("m-tech"), S.mapTech);
+  const isMetro = S.level === "cbsa";
+  $("m-measure").disabled = isMetro;
+  const t = techIdx(S.mapTech), rows = rowsForTech(t), L = D.levels[S.level], [one, many] = LEVEL_NOUN[S.level];
+  const tname = techName(S.mapTech), measure = isMetro ? "lq" : S.measure;
+  const hover = rows.map(d => `<b>${d.name}</b><br>${fmtN(d.patents)} patents · ${fmtPct(d.share_us)} of US<br>LQ ${fmtLQ(d.lq)}`);
+
+  // declarative title from the data
+  const big = rows.filter(d => d.patents >= MIN_PATENTS);
+  const topN = rows.slice().sort((a, b) => b.patents - a.patents)[0];
+  const topLQ = big.slice().sort((a, b) => b.lq - a.lq)[0];
+  if (!topN) { $("m-title").textContent = `No patents in this technology in ${yearsLabel()}`; }
+  else if (measure === "lq" && topLQ) $("m-title").textContent = `${shortName(topLQ.name)} is the most specialized ${one} (LQ ${topLQ.lq.toFixed(1)})`;
+  else $("m-title").textContent = `${shortName(topN.name)} leads with ${fmtPct(topN.share_us)} of US patents`;
+  $("m-sub").textContent = `${tname} · ` + (isMetro ? "patents (bubble size) and specialization (colour)" : MEASURES[measure].toLowerCase()) +
+    ` by ${one}, filing years ${yearsLabel()}${mfgOn() ? ", " + MFG_LABEL[S.mfg] : ""}`;
+
+  let traces, legend;
+  if (isMetro) {
+    const withPt = rows.map((d, i) => Object.assign(d, { h: hover[i] })).filter(d => L.lat[d.r] !== null).sort((a, b) => b.patents - a.patents);
+    const maxP = Math.max(1, ...withPt.map(d => d.patents)), sizeref = 2 * maxP / (46 * 46);
+    const small = withPt.filter(d => d.patents < MIN_PATENTS), large = withPt.filter(d => d.patents >= MIN_PATENTS);
+    const bubble = (arr, extra) => Object.assign({ type: "scattergeo", lat: arr.map(d => L.lat[d.r]), lon: arr.map(d => L.lon[d.r]),
+      text: arr.map(d => d.h), hoverinfo: "text" }, extra);
+    traces = [
+      bubble(small, { name: `Fewer than ${MIN_PATENTS} patents`, marker: { size: small.map(d => d.patents), sizemode: "area", sizeref, sizemin: 2, color: C.border, line: { width: 0 } } }),
+      bubble(large, { name: "Metro or micro area", showlegend: false, marker: { size: large.map(d => d.patents), sizemode: "area", sizeref, sizemin: 3,
+        color: large.map(d => log2(clip(d.lq, 0.25, 4))), colorscale: LQ_SCALE, cmin: -2, cmax: 2, colorbar: lqColorbar,
+        line: { width: 0.6, color: C.greySoft }, opacity: 0.9 } }),
+    ];
+    drawSizeKey(maxP, sizeref);
+    legend = `Bubble size = patents. Colour = specialization: blue above the US average, terracotta below. Grey = fewer than ${MIN_PATENTS} patents (too few for an LQ). The measure menu does not apply to this map.`;
+  } else {
+    const locs = S.level === "state" ? { locationmode: "USA-states" } : { geojson: COUNTIES, featureidkey: "id" };
+    const locOf = d => S.level === "state" ? L.abbr[d.r] : d.id;
+    let arr = rows, z, cs, cb, zr = {};
+    if (measure === "lq") {
+      arr = big; z = arr.map(d => log2(clip(d.lq, 0.25, 4))); cs = LQ_SCALE; cb = lqColorbar; zr = { zmin: -2, zmax: 2 };
+      legend = `Blue = more specialized than the US average, terracotta = less. Grey = fewer than ${MIN_PATENTS} patents or none (too few for an LQ).`;
+    } else {
+      z = arr.map(d => d[measure]); cs = SEQ_SCALE;
+      cb = seqColorbar(measure === "patents" ? "Patents" : "Share");
+      if (measure !== "patents") cb.tickformat = ".1%";
+      legend = S.level === "county" ? "Grey = no patents in this technology." : "";
+    }
+    const hv = arr.map(d => hover[rows.indexOf(d)]);
+    traces = [Object.assign({ type: "choropleth", locations: arr.map(locOf), z, colorscale: cs, colorbar: cb, text: hv, hoverinfo: "text",
+      marker: { line: { color: "#fff", width: S.level === "county" ? 0.15 : 0.6 } } }, locs, zr)];
+  }
+  const lay = geoLayout({ showlegend: isMetro, legend: { orientation: "h", x: 0, y: 0.02, font: FONT } });
+  if (S.level === "county") lay.geo.landcolor = C.noData;
+  if (isMetro) Object.assign(lay.geo, { landcolor: "#fff", subunitcolor: C.line });
+  if (!isMetro) $("m-sizekey").hidden = true;
+  Plotly.react("m-chart", traces, lay, PLOT_CFG);
+  $("m-legend").textContent = legend;
+  $("m-measure-gi").innerHTML = isMetro ? gi("bubble") : gi({ patents: "patents", share_us: "share_us", lq: "lq", share_region: "share_region" }[S.measure] || "patents");
+  if (isMetro) $("m-legend").insertAdjacentHTML("beforeend", gi("bubble") + gi("grey"));
+  else if (S.measure === "lq") $("m-legend").insertAdjacentHTML("beforeend", gi("lq") + gi("grey"));
+  $("m-note").innerHTML = noteHTML();
+  renderConcCard();
+}
+
+// Concentration card: metro-level, fixed years and main code (from data/app/concentration.parquet)
+function concRow(kind, code) { return D.concentration ? D.concentration.rows.find(x => x.kind === kind && x.code === code) : null; }
+function renderConcCard() {
+  const c = concRow(S.techLevel, S.mapTech), el = $("m-card");
+  if (!c) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = (c.small ? `<span class="warn">Only ${Math.round(c.patents)} patents in ${D.concentration.years.replace("-", "–")}: too few to say much about concentration.</span>` : "") +
+    `<b>Top 5 metros hold ${fmtPct(c.top5, 0)} of ${techName(S.mapTech)} patents in US metro areas</b>${gi("conc")} · half of the patents are in ${c.m50} metro${c.m50 === 1 ? "" : "s"}` +
+    ` · top 5: ${c.top5_names.map(shortMetro).join(", ")}<br><small>Metro level, filing years ${D.concentration.years.replace("-", "–")}, ${S.techLevel === "cet" ? "any CPC rule" : "main code"}, all patents; doesn't change with the filters above.</small>`;
+}
+function shortMetro(name) { const [p, st] = name.split(", "); return p.split("-")[0] + (st ? ", " + st.split("-")[0] : ""); }
+
+// ---------- Regional profile ----------
+function regionOptions() {
+  const P = pool(), L = D.levels[S.level], tot = [];
+  for (let r = 0; r < P.nR; r++) { let s = 0; for (let t = 0; t < P.nT; t++) s += P.pat[r * P.nT + t]; if (s > 0) tot.push([r, s]); }
+  tot.sort((a, b) => b[1] - a[1]);
+  return tot.map(([r]) => r);
+}
+function renderProfile() {
+  const L = D.levels[S.level], order = regionOptions();
+  $("p-regions").innerHTML = order.map(r => `<option value="${L.names[r].replace(/"/g, "&quot;")}">`).join("");
+  let r = S.region[S.level];
+  if (r === undefined || order.indexOf(r) < 0) r = order[0];
+  S.region[S.level] = r;
+  if (document.activeElement !== $("p-region")) $("p-region").value = L.names[r];
+
+  const P = pool(), list = techList(), rows = [];
+  list.forEach(([code, name], t) => { const v = P.get(r, t); if (v.patents > 0) rows.push(Object.assign({ code, name }, v)); });
+  const big = rows.filter(d => d.patents >= MIN_PATENTS).sort((a, b) => b.lq - a.lq);
+  $("p-title").textContent = big.length ? `${shortName(L.names[r])} is most specialized in ${big[0].name} (LQ ${big[0].lq.toFixed(1)})`
+                                        : `${shortName(L.names[r])} has too few patents for a specialization profile`;
+  $("p-sub").textContent = `${L.names[r]} · ${fmtN(P.regTot[r])} patents in all technologies, filing years ${yearsLabel()}${mfgOn() ? " (technology rows: " + MFG_LABEL[S.mfg] + ")" : ""} · ${TL_NOUN[S.techLevel]} level`;
+
+  const labelled = new Set(big.slice(0, 5).map(d => d.code));
+  const xs = rows.map(d => Math.log10(Math.max(d.patents, 0.1))), xMin = Math.min(...xs), xMax = Math.max(...xs);
+  const sc = {
+    type: "scatter", mode: "markers+text", x: rows.map(d => Math.max(d.patents, 0.1)), y: rows.map(d => d.lq),
+    text: rows.map(d => labelled.has(d.code) ? d.name : ""),
+    // labels on the right half go to the left of the dot so they aren't cut off at the edge
+    textposition: rows.map(d => Math.log10(Math.max(d.patents, 0.1)) > (xMin + xMax) / 2 ? "top left" : "top right"), textfont: { family: "Nunito, sans-serif", size: 11, color: C.ink },
+    marker: { size: 9, color: rows.map(d => d.patents >= MIN_PATENTS ? C.blue : C.border), line: { width: 1, color: "#fff" } },
+    hovertext: rows.map(d => `<b>${d.name}</b><br>${fmtN(d.patents)} patents · LQ ${fmtLQ(d.lq)}<br>${fmtPct(d.share_region)} of the region's patents`),
+    hoverinfo: "text", cliponaxis: false };
+  Plotly.react("p-scatter", [sc], {
+    font: FONT, margin: { l: 50, r: 16, t: 16, b: 46 }, showlegend: false, paper_bgcolor: "#fff", plot_bgcolor: "#fff",
+    xaxis: { type: "log", title: { text: "Patents (log scale)" }, gridcolor: C.line, zeroline: false, dtick: 1, tickformat: ",.0f" },
+    yaxis: { title: { text: "Specialization (LQ)" }, gridcolor: C.line, zeroline: false, rangemode: "tozero" },
+    shapes: [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: 1, y1: 1, line: { color: C.greySoft, width: 1, dash: "dot" } }],
+    hoverlabel: { font: { family: "Nunito, sans-serif" }, bgcolor: "#fff", bordercolor: C.border } }, PLOT_CFG);
+
+  // trend: all years, incomplete filing years lighter
+  const years = D.meta.years, nY = years.length;
+  const vals = years.map((y, i) => S.techLevel === "cet" || !mfgOn() ? L.totals[r * nY + i] : P.byYear[r * nY + i]);
+  const inc = years.map(y => y >= D.meta.incomplete_from);
+  Plotly.react("p-trend", [{ type: "bar", x: years, y: vals, marker: { color: inc.map(b => b ? SEQ[0] : SEQ[2]) },
+      hovertemplate: "%{x}: %{y:,.0f} patents<extra></extra>" }], {
+    font: FONT, margin: { l: 56, r: 10, t: 16, b: 40 }, paper_bgcolor: "#fff", plot_bgcolor: "#fff", bargap: 0.25,
+    xaxis: { dtick: 1, tickangle: 0 }, yaxis: { title: { text: "Patents" }, gridcolor: C.line, rangemode: "tozero" },
+    shapes: [{ type: "rect", xref: "x", yref: "paper", x0: years[0] - 0.5, x1: S.y0 - 0.5, y0: 0, y1: 1, fillcolor: "#fff", opacity: 0.6, line: { width: 0 }, layer: "above" },
+             { type: "rect", xref: "x", yref: "paper", x0: S.y1 + 0.5, x1: years[nY - 1] + 0.5, y0: 0, y1: 1, fillcolor: "#fff", opacity: 0.6, line: { width: 0 }, layer: "above" }] }, PLOT_CFG);
+  $("p-trend-sub").textContent = `All technologies${mfgOn() && S.techLevel !== "cet" ? ", " + MFG_LABEL[S.mfg] : ""}. Lighter bars: filing years from ${D.meta.incomplete_from}, still being granted. Years outside the selection are faded.`;
+
+  const sorted = rows.slice().sort((a, b) => (b.patents >= MIN_PATENTS) - (a.patents >= MIN_PATENTS) || b.lq - a.lq);
+  axisInfo("p-scatter", { x: "patents", y: "lq" }); axisInfo("p-trend", { y: "patents" });
+  $("p-table").innerHTML = `<thead><tr><th>#</th><th>Technology</th><th class="num">Patents${gi("patents")}</th><th class="num">Share of region${gi("share_region")}</th><th class="num">Share of US${gi("share_us")}</th><th class="num">LQ${gi("lq")}</th></tr></thead><tbody>` +
+    sorted.map((d, i) => { const m = d.patents < MIN_PATENTS ? " muted" : "";
+      return `<tr><td class="num${m}">${i + 1}</td><td class="stub">${S.techLevel === "cet" ? d.name : d.code + " " + d.name}</td><td class="num${m}">${fmtN(d.patents)}</td><td class="num${m}">${fmtPct(d.share_region)}</td><td class="num${m}">${fmtPct(d.share_us)}</td><td class="num${m}">${fmtLQ(d.lq)}</td></tr>`; }).join("") + "</tbody>";
+  $("p-note").innerHTML = noteHTML() + ` Grey rows: fewer than ${MIN_PATENTS} patents, LQ not reliable.`;
+  renderWho(r, big.length ? big[0].code : (rows[0] || {}).code);
+}
+
+// ---------- assignee lookups (state and metro levels) ----------
+const asgIndex = {};
+function asgCell(level, tl, r, t) {
+  const A = D.levels[level].assignees;
+  if (!A) return null;
+  const k = level + "|" + tl;
+  if (!asgIndex[k]) {
+    const rows = new Map(), cells = new Map(), fr = A.rows[tl] || [], fc = A.cells[tl] || [];
+    for (let i = 0; i < fr.length; i += 7) { const key = fr[i] * 1000 + fr[i + 1]; if (!rows.has(key)) rows.set(key, []); rows.get(key).push(i); }
+    for (let i = 0; i < fc.length; i += 9) cells.set(fc[i] * 1000 + fc[i + 1], i);
+    asgIndex[k] = { rows, cells };
+  }
+  const I = asgIndex[k], key = r * 1000 + t, ci = I.cells.get(key), fr = A.rows[tl], fc = A.cells[tl];
+  if (ci === undefined) return null;
+  return { patents: fc[ci + 2], company: fc[ci + 3], university: fc[ci + 4], government: fc[ci + 5], individual: fc[ci + 6],
+           top1: fc[ci + 7], top3: fc[ci + 8],
+           top: (I.rows.get(key) || []).map(i => ({ rank: fr[i + 2], name: A.names[fr[i + 3]], kind: A.kinds[fr[i + 4]], patents: fr[i + 5], share: fr[i + 6] }))
+                                       .sort((a, b) => a.rank - b.rank) };
+}
+const KIND_LABEL = { company: "Company", university: "University / research hospital", government: "Government", individual: "Individual" };
+
+function renderWho(r, defaultCode) {
+  const list = techList();
+  if (!S.profTech || !list.find(x => x[0] === S.profTech)) S.profTech = defaultCode || list[0][0];
+  fillTechSelect($("p-tech"), S.profTech);
+  const t = techIdx(S.profTech), L = D.levels[S.level], tname = techName(S.profTech);
+  $("p-asg-title").textContent = `Who patents here: ${tname}`;
+  $("p-asg-title").insertAdjacentHTML("beforeend", gi("who"));
+  if (!L.assignees) {
+    $("p-asg-sub").textContent = "Patent owners are shown for states and metro areas. Switch the geography to see them.";
+    $("p-tiles").innerHTML = ""; $("p-asg").innerHTML = ""; return;
+  }
+  const c = asgCell(S.level, S.techLevel, r, t);
+  if (!c) { $("p-asg-sub").textContent = `No ${tname} patents here in ${D.meta.assignee_years}.`; $("p-tiles").innerHTML = ""; $("p-asg").innerHTML = ""; return; }
+  $("p-asg-sub").textContent = `Patent owners (assignees), filing years ${D.meta.assignee_years}, ${S.techLevel === "cet" ? "any CPC rule" : "main code"}, all patents · ${fmtN(c.patents)} patents` +
+    ` · fixed period: doesn't change with the year or manufacturing filters`;
+  const tile = (v, l) => `<div class="tile"><div class="v">${v}</div><div class="l">${l}</div></div>`;
+  $("p-tiles").innerHTML = tile(fmtPct(c.company, 0), "owned by companies") + tile(fmtPct(c.university, 0), "universities and research hospitals") +
+    tile(fmtPct(c.top3, 0), "held by the top 3 owners" + gi("top3"));
+  $("p-asg").innerHTML = `<thead><tr><th>#</th><th>Patent owner</th><th>Kind${gi("who")}</th><th class="num">Patents${gi("patents")}</th><th class="num">Share of the region's patents here</th></tr></thead><tbody>` +
+    c.top.map(d => `<tr><td class="num">${d.rank}</td><td class="stub">${d.name}</td><td>${KIND_LABEL[d.kind]}</td><td class="num">${fmtN(d.patents)}</td><td class="num">${fmtPct(d.share)}</td></tr>`).join("") + "</tbody>";
+}
+
+// ---------- change lookups ----------
+const chgIndex = {};
+function changeRows(level, key) {
+  const flat = (D.levels[level].change || {})[key] || [];
+  const k = level + "|" + key;
+  if (!chgIndex[k]) { const m = new Map(); for (let i = 0; i < flat.length; i += 10) m.set(flat[i] * 1000 + flat[i + 1], i); chgIndex[k] = m; }
+  return { flat, index: chgIndex[k] };
+}
+function changeOf(level, key, r, t) {
+  const { flat, index } = changeRows(level, key), i = index.get(r * 1000 + t);
+  if (i === undefined) return null;
+  return { r, pb: flat[i + 2], pa: flat[i + 3], sb: flat[i + 4], sa: flat[i + 5], lqb: flat[i + 6], lqa: flat[i + 7], pts: flat[i + 8], ptsMfg: flat[i + 9] };
+}
+const fmtPts = x => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(2);
+
+// ---------- Rankings ----------
+function renderRank() {
+  S.rankTech = fillTechSelect($("r-tech"), S.rankTech);
+  const t = techIdx(S.rankTech), [one, many] = LEVEL_NOUN[S.level], tname = techName(S.rankTech);
+  const rows = rowsForTech(t).filter(d => d.patents >= MIN_PATENTS).sort((a, b) => b[S.rankBy] - a[S.rankBy]).slice(0, 30);
+  const lead = rows[0];
+  $("r-title").textContent = lead ? `${shortName(lead.name)} ranks first by ${S.rankBy === "lq" ? "specialization" : MEASURES[S.rankBy].toLowerCase().replace(" (fractional count)", "")}`
+                                  : `No ${one} has ${MIN_PATENTS}+ patents in this technology`;
+  $("r-sub").textContent = `${tname} · top ${rows.length} ${many} with at least ${MIN_PATENTS} patents, ranked by ${MEASURES[S.rankBy].toLowerCase()}, filing years ${yearsLabel()}`;
+  const ck = `${S.techLevel}|${countingKey()}`, useMfgChg = mfgOn();
+  const hasAsg = !!D.levels[S.level].assignees;
+  $("r-table").innerHTML = `<thead><tr><th>#</th><th>${one[0].toUpperCase() + one.slice(1)}</th><th class="num">Patents${gi("patents")}</th><th class="num">Share of US${gi("share_us")}</th><th class="num">LQ${gi("lq")}</th><th class="num">Share of region${gi("share_region")}</th>` +
+    `<th class="num">Share change (pts)${gi("share_change")}</th><th>Top patent owner${gi("who")}</th></tr></thead><tbody>` +
+    rows.map((d, i) => {
+      const ch = changeOf(S.level, ck, d.r, t), a = hasAsg ? asgCell(S.level, S.techLevel, d.r, t) : null;
+      const pts = ch ? fmtPts(useMfgChg ? ch.ptsMfg : ch.pts) : "–";
+      const top = a && a.top.length ? `${a.top[0].name} <span style="color:var(--grey-soft)">(${fmtPct(a.top[0].share, 0)})</span>` : "–";
+      return `<tr><td class="num">${i + 1}</td><td class="stub">${d.name}</td><td class="num">${fmtN(d.patents)}</td><td class="num">${fmtPct(d.share_us)}</td><td class="num">${fmtLQ(d.lq)}</td><td class="num">${fmtPct(d.share_region)}</td><td class="num">${pts}</td><td>${top}</td></tr>`;
+    }).join("") + "</tbody>";
+  $("r-note").innerHTML = noteHTML() + ` <b>Share change</b>: change in the region's share of US patents in this technology, ${D.meta.change_windows.before} vs. ${D.meta.change_windows.after}` +
+    `${useMfgChg ? ", manufacturing-related (flag Yes) patents" : ""}; "–" when the region has fewer than ${D.meta.min_patents_change} patents in either period.` +
+    ` <b>Top patent owner</b>: largest assignee, ${D.meta.assignee_years}, main code${hasAsg ? "" : " (shown for states and metro areas only)"}; share of the region's patents in the technology in brackets.`;
+}
+
+// ---------- Gaining ground ----------
+function renderGain() {
+  S.gainTech = fillTechSelect($("g-tech"), S.gainTech);
+  $("g-level").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === S.gainLevel));
+  const lv = S.gainLevel, L = D.levels[lv], t = techIdx(S.gainTech), tname = techName(S.gainTech), [one, many] = LEVEL_NOUN[lv];
+  const W = D.meta.change_windows, useMfg = mfgOn(), short = n => lv === "cbsa" ? shortMetro(n) : n;
+  const gk = `${S.techLevel}|${S.techLevel === "cet" ? "any" : S.counting}`;
+  const { flat } = changeRows(lv, gk), rows = [];
+  for (let i = 0; i < flat.length; i += 10) if (flat[i + 1] === t) {
+    const d = changeOf(lv, gk, flat[i], t);
+    d.v = useMfg ? d.ptsMfg : d.pts; d.name = L.names[d.r]; rows.push(d);
+  }
+  rows.sort((a, b) => b.v - a.v);
+  const gain = rows.filter(d => d.v > 0).slice(0, 15), lose = rows.filter(d => d.v < 0).slice(-10);
+  const what = `the US share of ${useMfg ? "manufacturing-related " : ""}${tname} patents`;
+  if (!gain.length) {
+    $("g-title").textContent = `No ${one} with ${D.meta.min_patents_change}+ patents in both periods gained ground`;
+    $("g-interp").textContent = ""; Plotly.purge("g-chart"); $("g-table").innerHTML = "";
+  } else {
+    const g0 = gain[0], l0 = lose[lose.length - 1];   // rows are sorted high to low: the biggest loss is last
+    $("g-title").textContent = `${short(g0.name)} gained the most ground (${fmtPts(g0.v)} points)`;
+    $("g-interp").textContent = `${g0.name} gained ${Math.abs(g0.v).toFixed(1)} points of ${what} between ${W.before} and ${W.after}` +
+      (l0 ? `; ${l0.name} lost the most (${Math.abs(l0.v).toFixed(1)} points).` : ".");
+    const bars = gain.concat(lose);
+    const labels = bars.map(d => short(d.name));
+    Plotly.react("g-chart", [{ type: "bar", orientation: "h", y: labels, x: bars.map(d => d.v),
+        marker: { color: bars.map(d => d.v > 0 ? C.blue : C.terraS) },
+        hovertext: bars.map(d => `<b>${d.name}</b><br>${fmtPts(d.v)} points · ${fmtN(d.pb)} → ${fmtN(d.pa)} patents`), hoverinfo: "text" }], {
+      font: FONT, height: 60 + 22 * bars.length, margin: { l: 170, r: 20, t: 10, b: 44 }, paper_bgcolor: "#fff", plot_bgcolor: "#fff",
+      bargap: 0.3, yaxis: { autorange: "reversed", automargin: true, tickfont: FONT },
+      xaxis: { title: { text: "Change in share of US patents (percentage points)" }, gridcolor: C.line, zeroline: true, zerolinecolor: C.greySoft, ticksuffix: "" },
+      hoverlabel: { font: { family: "Nunito, sans-serif" }, bgcolor: "#fff", bordercolor: C.border } }, PLOT_CFG);
+    $("g-table").innerHTML = `<thead><tr><th>#</th><th>${one[0].toUpperCase() + one.slice(1)}</th><th class="num">Patents ${W.before}${gi("patents")}</th><th class="num">Patents ${W.after}</th>` +
+      `<th class="num">Share of US ${W.before}${gi("share_us")}</th><th class="num">Share of US ${W.after}</th><th class="num">Change (pts)${gi("share_change")}</th><th class="num">LQ ${W.before}${gi("lq")}</th><th class="num">LQ ${W.after}</th></tr></thead><tbody>` +
+      bars.map((d, i) => `<tr><td class="num">${i < gain.length ? i + 1 : "–"}</td><td class="stub">${d.name}</td><td class="num">${fmtN(d.pb)}</td><td class="num">${fmtN(d.pa)}</td>` +
+        `<td class="num">${fmtPct(d.sb)}</td><td class="num">${fmtPct(d.sa)}</td><td class="num">${fmtPts(d.v)}</td><td class="num">${fmtLQ(d.lqb)}</td><td class="num">${fmtLQ(d.lqa)}</td></tr>`).join("") + "</tbody>";
+  }
+  $("g-sub").textContent = `${tname} · top ${gain.length} gainers and ${lose.length} losers by change in share of US patents, ${many}, ${W.before} vs. ${W.after}${useMfg ? ", manufacturing-related (flag Yes)" : ""}`;
+  axisInfo("g-chart", { x: "share_change" });
+  $("g-caveat").textContent = `Filing years after ${W.after.slice(-4)} are excluded because many of those patents are not granted yet. ${many[0].toUpperCase() + many.slice(1)} with fewer than ${D.meta.min_patents_change} patents in either period are hidden. The year filter above doesn't apply here` +
+    (S.mfg === "yespartial" || S.mfg === "weighted" ? "; the manufacturing filter uses flag Yes in this view." : ".");
+  $("g-caveat").insertAdjacentHTML("beforeend", gi("why_years"));
+  $("g-note").innerHTML = noteHTML().replace(/filing years [0-9–]+ pooled before computing shares and LQ\./, `filing years pooled within each period before computing shares and LQ.`);
+}
+
+// ---------- Findings (fixed: metro level, filing years 2017–2021) ----------
+// Tiers: share of a group's patents in its top 5 metros / next 15 / everywhere else (metro or micro areas only).
+const TIER_NAMES = ["Top 5 metros", "Next 15", "Everywhere else"];
+const TIER_COLORS = [C.navy, "#4579BC", "#95BAE4"], TIER_TEXT = ["#fff", "#fff", C.ink];
+const TIER_GREYS = ["#8A8F98", "#B8BEC7", "#DDE1E7"];
+// whole percentages that add to 100 (largest remainder), so every bar's labels sum to 100%
+function tierPcts(t) {
+  const raw = t.map(x => x * 100), fl = raw.map(Math.floor);
+  let left = 100 - fl.reduce((a, b) => a + b, 0);
+  raw.map((x, i) => [x - fl[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { fl[i]++; left--; } });
+  return fl;
+}
+function nameLines(names) {
+  const s = names.map(shortMetro), out = [];
+  for (let i = 0; i < s.length; i += 3) out.push(s.slice(i, i + 3).join(", "));
+  return out.join("<br>");
+}
+function tierBars(div, rows, opts) {
+  const pct = rows.map(r => tierPcts(r.tiers));
+  const traces = [0, 1, 2].map(k => ({
+    type: "bar", orientation: "h", name: TIER_NAMES[k], y: rows.map(r => r.label), x: rows.map(r => r.tiers[k]),
+    marker: { color: rows.map(r => r.small ? TIER_GREYS[k] : TIER_COLORS[k]), line: { color: "#fff", width: 2 } },
+    text: pct.map(p => p[k] + "%"), textposition: "inside", insidetextanchor: k === 0 && opts.refLine != null ? "start" : "middle",
+    textfont: { family: "Nunito, sans-serif", size: 12, color: rows.map(r => r.small ? C.ink : TIER_TEXT[k]) },
+    hovertext: rows.map((r, i) => `<b>${r.label}</b> · ${TIER_NAMES[k].toLowerCase()}: ${pct[i][k]}% of ${fmtN(r.patents)} patents<br>` +
+      (k === 0 ? nameLines(r.top5_names) : k === 1 ? nameLines(r.next15_names) : `${Math.max(0, r.n_metros - 20)} other metro and micro areas`)),
+    hoverinfo: "text"
+  }));
+  const ann = rows.filter(r => r.small).map(r => ({ x: 1.01, xref: "paper", y: r.label, xanchor: "left", text: `too few patents (${Math.round(r.patents)})`,
+    showarrow: false, font: { size: 11, color: C.greySoft } }));
+  const shapes = [];
+  if (opts.refLine != null) {
+    shapes.push({ type: "line", x0: opts.refLine, x1: opts.refLine, yref: "paper", y0: 0, y1: 1.16, line: { color: C.terra, width: 2, dash: "dot" } });
+    ann.push({ x: opts.refLine, yref: "paper", y: 1, yanchor: "bottom", yshift: 26, xanchor: "left", xshift: 2, text: opts.refLabel, showarrow: false, font: { size: 11, color: C.terra } });
+  }
+  Plotly.react(div, traces, {
+    font: FONT, barmode: "stack", height: 96 + 34 * rows.length, bargap: 0.28,
+    margin: { l: 10, r: ann.some(a => a.x === 1.01) ? 150 : 20, t: opts.refLine != null ? 62 : 34, b: 46 },
+    paper_bgcolor: "#fff", plot_bgcolor: "#fff", uniformtext: { mode: "hide", minsize: 10 },
+    yaxis: { autorange: "reversed", automargin: true, ticks: "", ticksuffix: "   ", tickfont: { size: 12 } },
+    xaxis: { title: { text: "Share of patents in US metro areas" }, tickformat: ".0%", range: [0, 1], gridcolor: C.line, fixedrange: true },
+    legend: { orientation: "h", x: 0, y: 1, yanchor: "bottom", traceorder: "normal", font: FONT },
+    shapes, annotations: ann,
+    hoverlabel: { font: { family: "Nunito, sans-serif" }, bgcolor: "#fff", bordercolor: C.border } }, PLOT_CFG);
+}
+function renderFindings() {
+  if (!D.concentration) return;
+  const yrs = D.concentration.years.replace("-", "–"), all = concRow("comparison", "all"),
+        mf = concRow("comparison", "manufacturing_yes"), sw = concRow("comparison", "software_it");
+  const rest = r => tierPcts(r.tiers)[2];
+  $("f-sub").textContent = `Metro areas, filing years ${yrs}, all patents. These charts don't change with the filters.`;
+  $("f1-title").textContent = `${rest(mf)}% of manufacturing-related patents come from outside the 20 largest hubs, against ${rest(sw)}% for software`;
+  $("f1-interp").textContent = `Half of manufacturing-related patents sit in ${mf.m50} metros; half of software patents in ${sw.m50}.`;
+  tierBars("f1-chart", [Object.assign({}, all, { label: "All patents" }),
+    Object.assign({}, mf, { label: "Manufacturing-related (flag Yes)" }), Object.assign({}, sw, { label: "Software / IT" })], {});
+  const cover = fmtPct(D.concentration.metro_share, 1);
+  $("f1-caveat").textContent = `Shares of patents located in metro or micro areas (${cover} of US patents). Software / IT = subcategories 2.1, 2.2 and 2.4. The manufacturing flag is provisional (every CPC code inherits the flag of its WIPO technology field; under review).`;
+
+  const semi = concRow("subcategory", "1.1");
+  const grp = D.concentration.rows.filter(x => x.kind === "cet").concat(semi ? [semi] : [])
+    .map(x => Object.assign({}, x, { label: x.kind === "subcategory" ? `Semiconductors (${x.code})` : x.name }));
+  const ok = grp.filter(x => !x.small).sort((a, b) => b.top5 - a.top5), small = grp.filter(x => x.small).sort((a, b) => b.patents - a.patents);
+  const top = ok[0], ai = ok.find(x => x.code === "ai");
+  $("f2-title").textContent = `Critical technologies are concentrated: the top 5 metros hold ${fmtPct(top.top5, 0)} of ${top.label.toLowerCase()} patents`;
+  $("f2-interp").textContent = `${ok.slice(0, 4).map(x => `${x.label} ${fmtPct(x.top5, 0)}`).join(", ")}` +
+    (ai && ok.slice(0, 4).indexOf(ai) < 0 ? `; AI ${fmtPct(ai.top5, 0)}` : "") +
+    `, against ${fmtPct(mf.top5, 0)} for manufacturing-related patents overall.`;
+  tierBars("f2-chart", ok.concat(small), { refLine: mf.top5, refLabel: `manufacturing-related, top 5 (${fmtPct(mf.top5, 0)})` });
+  $("f2-caveat").textContent = `Strategic-tech (CET) tags come from CPC rules only, so rare technologies are undercounted; grey = fewer than 300 patents, too few to say much. Dotted line: top-5 share for manufacturing-related patents (provisional flag). Shares of patents located in metro or micro areas.`;
+  axisInfo("f1-chart", { x: "tiers" }); axisInfo("f2-chart", { x: "tiers" });
+  $("f-note").innerHTML = `<b>Source:</b> USPTO PatentsView, granted utility patents; Punto Labs technology taxonomy; Census CBSA 2023 delineation. <b>Notes:</b> inventor location, each patent split equally among its inventors; metro and micro areas (CBSA); filing years ${yrs} pooled; main CPC code (CET: any CPC rule). Data built ${D.meta.built}.`;
+}
+
+// ---------- Invented vs. made (co-location; work in progress) ----------
+const TYPE_COLOR = ["#2A6FBF", "#A8432F", "#0097A7", "#A8770B"];   // categorical slots 1-4, fixed order
+const LOG_TICKS = { tickvals: [1e-4, 1e-3, 1e-2, 1e-1, 1], ticktext: ["≤0.01%", "0.1%", "1%", "10%", "100%"] };
+const pctOrNone = x => x > 0 ? fmtPct(x) : "none published";
+const TYPE_LABEL = ["Integrated: invents and makes", "Invents more than it makes", "Makes more than it invents", "Neither"];
+const CROSSWALK_CAVEAT = {
+  "7.3": "Vehicles: the draft industry match also counts trailer/RV body plants and boat yards, which spreads production well beyond where vehicle patents are.",
+  "3.3": "Renewables: the only industry code (turbines and turbine generators) also covers gas and steam turbines, so some 'production' here is not renewable.",
+  "3.1": "Batteries: Census doesn't publish many small metro cells, so some places with battery plants show zero production.",
+  "6.1": "Robotics: industrial robots sit inside a broad machinery industry code, still to be checked.",
+};
+function renderMade() {
+  const CO = D.colocation;
+  if (!CO) return;
+  const subs = [...new Set(CO.summary.map(x => x.code))].sort((a, b) => parseFloat(a) - parseFloat(b));
+  const subName = c => (D.techs.subcategory.find(x => x[0] === c) || [c, c])[1];
+  if (!S.madeTech || subs.indexOf(S.madeTech) < 0) S.madeTech = subs.indexOf("3.1") >= 0 ? "3.1" : subs[0];
+  $("v-tech").innerHTML = subs.map(c => `<option value="${c}">${c} ${subName(c)}</option>`).join("");
+  $("v-tech-label").innerHTML = `Technology (${subs.length} with an industry match)` + gi("industry_match");
+  $("v-tech").value = S.madeTech;
+  $("v-level").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === S.madeLevel));
+  const lv = S.madeLevel, L = CO.levels[lv], flat = L.rows[S.madeTech] || [], tname = subName(S.madeTech);
+  const [one, many] = LEVEL_NOUN[lv], short = n => lv === "cbsa" ? shortMetro(n) : n;
+  const rows = [];
+  for (let i = 0; i < flat.length; i += 9)
+    rows.push({ name: L.names[flat[i]], sp: flat[i + 1], sm: flat[i + 2], lqp: flat[i + 3], lqm: flat[i + 4], typ: flat[i + 5],
+                patents: flat[i + 6], estab: flat[i + 7], small: flat[i + 8] === 1 });
+  const sm = CO.summary.find(x => x.level === lv && x.code === S.madeTech);
+  $("v-title").textContent = `${Math.round(100 * sm.overlap)}% of patenting happens in the same places as production`;
+  $("v-sub").textContent = `${tname} · ${many} · patent specialization (filing years ${CO.patent_years}) vs. production specialization (manufacturing establishments, ${CO.production_years}) · overlap index ${sm.overlap.toFixed(2)}`;
+  $("v-sub").insertAdjacentHTML("beforeend", gi("overlap"));
+
+  // patent LQ (y) vs. production LQ (x), log scales; dotted lines at LQ = 1 split the four types into quadrants
+  const show = rows.filter(d => !d.small), m = d => Math.max(d.sp, d.sm);
+  const posP = show.filter(d => d.lqp > 0).map(d => d.lqp), posM = show.filter(d => d.lqm > 0).map(d => d.lqm);
+  const lo = Math.min(0.5, ...posP, ...posM), hi = Math.max(2, ...posP, ...posM);
+  const floor = lo / 1.6;                        // zero (unpublished) production or no patents: drawn on the edge
+  const range = [Math.log10(floor) - 0.06, Math.log10(hi) + 0.12];
+  const ticks = [0.01, 0.03, 0.1, 0.25, 0.5, 1, 2, 4, 10, 25, 50, 100, 250].filter(v => v > floor * 1.3 && v < hi * 1.3);
+  const axisTicks = { tickvals: [floor].concat(ticks), ticktext: ["none"].concat(ticks.map(String)) };
+  const maxP = Math.max(1, ...show.map(d => d.patents)), sizeref = 2 * maxP / (40 * 40);
+  const labelled = new Set(show.slice().sort((a, b) => m(b) - m(a)).slice(0, 10).map(d => d.name));
+  const traces = [0, 1, 2, 3].map(k => {
+    const a = show.filter(d => d.typ === k).sort((x, y) => y.patents - x.patents);   // big bubbles first, small on top
+    return { type: "scatter", mode: "markers", name: TYPE_LABEL[k], x: a.map(d => d.lqm > 0 ? d.lqm : floor), y: a.map(d => d.lqp > 0 ? d.lqp : floor),
+      marker: { size: a.map(d => Math.max(d.patents, 0.1)), sizemode: "area", sizeref, sizemin: 3, color: TYPE_COLOR[k], opacity: 0.8, line: { width: 0.6, color: "#fff" } },
+      hovertext: a.map(d => `<b>${d.name}</b> · ${TYPE_LABEL[k].toLowerCase()}<br>` +
+        `Patent LQ ${d.lqp > 0 ? fmtLQ(d.lqp) : "– (no patents)"} · production LQ ${d.lqm > 0 ? fmtLQ(d.lqm) : "– (no published plants)"}<br>` +
+        `${fmtPct(d.sp)} of US patents (${fmtN(d.patents)})<br>` +
+        (d.estab > 0 ? `${fmtPct(d.sm)} of US establishments (${d.estab})` : "no published plants")),
+      hoverinfo: "text", cliponaxis: false };
+  });
+  const dot = { color: C.greySoft, width: 1, dash: "dot" };
+  const q = (x, y, k, xa, ya) => ({ xref: "paper", yref: "paper", x, y, xanchor: xa, yanchor: ya, text: TYPE_LABEL[k], showarrow: false,
+    font: { size: 12, color: TYPE_COLOR[k], family: "Nunito, sans-serif" }, bgcolor: "rgba(255,255,255,.8)" });
+  Plotly.react("v-chart", traces, {
+    font: FONT, margin: { l: 64, r: 20, t: 10, b: 54 }, paper_bgcolor: "#fff", plot_bgcolor: "#fff",
+    xaxis: { type: "log", title: { text: "Production specialization (LQ, establishments)" }, range, showgrid: false, zeroline: false, ...axisTicks },
+    yaxis: { type: "log", title: { text: "Patent specialization (LQ)" }, range, showgrid: false, zeroline: false, ...axisTicks },
+    showlegend: false,
+    shapes: [{ type: "line", xref: "x", yref: "paper", x0: 1, x1: 1, y0: 0, y1: 1, line: dot },
+             { type: "line", xref: "paper", yref: "y", x0: 0, x1: 1, y0: 1, y1: 1, line: dot }],
+    // region labels as annotations just above each bubble (log axes: positions in log10 units)
+    annotations: [q(0.99, 0.99, 0, "right", "top"), q(0.01, 0.99, 1, "left", "top"), q(0.99, 0.01, 2, "right", "bottom"), q(0.01, 0.01, 3, "left", "bottom")]
+      .concat(show.filter(d => labelled.has(d.name)).map(d => ({ x: Math.log10(d.lqm > 0 ? d.lqm : floor), y: Math.log10(d.lqp > 0 ? d.lqp : floor),
+        text: short(d.name), showarrow: false, yanchor: "bottom", yshift: Math.max(3, Math.sqrt(Math.max(d.patents, 0.1) / sizeref) / 2) + 1,
+        font: { size: 10, color: C.ink } }))),
+    hoverlabel: { font: { family: "Nunito, sans-serif" }, bgcolor: "#fff", bordercolor: C.border } }, PLOT_CFG);
+  drawSizeKey(maxP, sizeref, "v-sizekey");
+  axisInfo("v-chart", { x: "lq_both", y: "lq_both" });
+
+  // interpretation from the data: biggest integrated region and the two biggest gaps
+  const integ = show.filter(d => d.typ === 0).sort((a, b) => m(b) - m(a))[0];
+  const inv = show.filter(d => d.typ === 1).sort((a, b) => (b.sp - b.sm) - (a.sp - a.sm))[0];
+  const mak = show.filter(d => d.typ === 2).sort((a, b) => (b.sm - b.sp) - (a.sm - a.sp))[0];
+  const parts = [];
+  if (integ) parts.push(`${integ.name} both invents and makes (${fmtPct(integ.sp)} of US patents, ${fmtPct(integ.sm)} of establishments)`);
+  if (inv) parts.push(`${inv.name} invents more than it makes (${fmtPct(inv.sp)} of patents, ${inv.sm > 0 ? "production " + fmtPct(inv.sm) : "no published plants"})`);
+  if (mak) parts.push(`${mak.name} makes more than it invents (${fmtPct(mak.sm)} of establishments, patents ${pctOrNone(mak.sp)})`);
+  $("v-interp").textContent = parts.length ? parts.join("; ") + "." : "";
+
+  const cav = ["Patents are located by where inventors live; plants by the establishment's address. Metro borders cut through commuting areas.",
+    "The match between technologies and manufacturing industries is a draft, under review; NAICS industries don't map one-to-one to technologies.",
+    "Co-location is descriptive: it doesn't say that one causes the other.",
+    "Bubble size = patents. Bubbles on the left edge have no published plants (Census doesn't publish small cells); on the bottom edge, no patents. Dotted lines: LQ = 1, the US average."];
+  if (CROSSWALK_CAVEAT[S.madeTech]) cav.unshift("<b>" + CROSSWALK_CAVEAT[S.madeTech] + "</b>");
+  // from the crosswalk file: confidence of the match and industries counted for more than one technology
+  const XW = CO.crosswalk && CO.crosswalk.subs[S.madeTech];
+  if (XW) {
+    const codeName = n => { const c = XW.codes.find(x => x[0] === n); return c ? `${n} ${c[2].toLowerCase()}` : n; };
+    XW.shared.slice().reverse().forEach(([n, other, on, kind]) => cav.unshift("<b>" + (kind === "same"
+      ? `Shared industry: ${codeName(n)} also counts for ${other} ${subName(other)}, so the same plants appear in both.`
+      : (n.length > on.length
+        ? `Shared industry: ${codeName(n)} is part of ${on}, which counts for ${other} ${subName(other)}, so those plants appear in both.`
+        : `Shared industry: ${codeName(n)} includes ${on}, which counts for ${other} ${subName(other)}, so those plants appear in both.`)) + "</b>"));
+    if (XW.confidence) {
+      const low = XW.codes.filter(c => c[1] === XW.confidence && XW.confidence !== "high").map(c => `${c[0]} ${c[2].toLowerCase()}`);
+      cav.unshift("<b>" + `Industry match confidence: ${XW.confidence}` + (low.length ? ` (${low.join("; ")})` : "") +
+        `. ${XW.codes.length} industr${XW.codes.length === 1 ? "y" : "ies"}: ` + XW.codes.map(c => `${c[0]} ${c[2].toLowerCase()} (${c[1]})`).join(", ") + ".</b>");
+    }
+  }
+  $("v-caveats").innerHTML = cav.map(x => `<li>${x}</li>`).join("");
+
+  $("v-table").innerHTML = `<thead><tr><th>Type${gi("types")}</th><th>${one[0].toUpperCase() + one.slice(1)}</th><th class="num">Patents${gi("patents")}</th><th class="num">Establishments${gi("production")}</th>` +
+    `<th class="num">Share of US patents${gi("share_us")}</th><th class="num">Share of US production${gi("production")}</th><th class="num">Patent LQ${gi("lq_both")}</th><th class="num">Production LQ${gi("lq_both")}</th></tr></thead><tbody>` +
+    [0, 1, 2, 3].map(k => show.filter(d => d.typ === k).sort((a, b) => m(b) - m(a)).slice(0, 8).map(d =>
+      `<tr><td class="typ"><span class="dot" style="background:${TYPE_COLOR[k]}"></span>${TYPE_LABEL[k]}</td><td class="stub">${d.name}</td><td class="num">${fmtN(d.patents)}</td><td class="num">${d.estab.toLocaleString("en-US")}</td>` +
+      `<td class="num">${fmtPct(d.sp)}</td><td class="num">${fmtPct(d.sm)}</td><td class="num">${fmtLQ(d.lqp)}</td><td class="num">${fmtLQ(d.lqm)}</td></tr>`).join("")).join("") + "</tbody>";
+  $("v-note").innerHTML = `<b>Sources:</b> USPTO PatentsView, granted utility patents; Census County Business Patterns (establishments, NAICS 2017 codes); Punto Labs taxonomy and draft industry match. ` +
+    `<b>Notes:</b> patents: inventor location, each patent split among its inventors, main CPC code, filing years ${CO.patent_years}; production: establishments ${CO.production_years} (Census switched to the 2023 metro definitions in 2022); ` +
+    `LQ = share of the region's patents (or manufacturing establishments) in this technology vs. the US share. Overlap index = sum over regions of the smaller of the two shares (0 = different places, 1 = same places). Data built ${D.meta.built}.`;
+}
+
+function render() {
+  $("f-counting").querySelectorAll("button").forEach(b => {
+    b.disabled = S.techLevel === "cet" || (b.dataset.v === "fractional" && noFrac() && S.tab !== "gain");
+    b.classList.toggle("on", S.techLevel !== "cet" && b.dataset.v === (noFrac() && S.tab !== "gain" ? "main" : S.counting));
+    b.title = b.disabled && S.techLevel !== "cet" ? "Counties: main CPC code only (keeps the file small)" : "";
+  });
+  $("f-level").style.opacity = S.tab === "gain" ? 0.4 : 1;
+  if (S.tab === "map") renderMap();
+  else if (S.tab === "profile") renderProfile();
+  else if (S.tab === "rank") renderRank();
+  else if (S.tab === "gain") renderGain();
+  else if (S.tab === "find") renderFindings();
+  else if (S.tab === "made") renderMade();
+  else if (S.tab === "about") $("a-note").innerHTML = noteHTML();
+}
+
+// ---------- wiring ----------
+function seg(id, key) {
+  $(id).addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || b.disabled) return;
+    $(id).querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    S[key] = b.dataset.v; render();
+  });
+}
+async function main() {
+  D = await unpack("data-b64");
+  if (D.meta.glossary) { MIN_PATENTS = D.meta.glossary.min_patents; glossaryInit(D.meta.glossary); }
+  glossaryFill();
+  if ($("a-glossary")) $("a-glossary").innerHTML = glossaryHTML();
+  const years = D.meta.years;
+  const opts = years.map(y => `<option value="${y}">${y}${y >= D.meta.incomplete_from ? " *" : ""}</option>`).join("");
+  $("f-y0").innerHTML = opts; $("f-y1").innerHTML = opts;
+  // default: the five most recent complete filing years
+  const lastComplete = Math.min(years[years.length - 1], D.meta.incomplete_from - 1);
+  S.y1 = lastComplete; S.y0 = Math.max(years[0], lastComplete - 4);
+  $("f-y0").value = S.y0; $("f-y1").value = S.y1;
+  $("m-measure").innerHTML = Object.entries(MEASURES).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  $("r-by").innerHTML = $("m-measure").innerHTML; $("r-by").value = S.rankBy;
+  if (!D.meta.has_mfg) { $("f-mfg").disabled = true; $("f-mfg-wrap").title = "Available once the manufacturing flag table exists"; }
+  seg("g-level", "gainLevel");
+  seg("v-level", "madeLevel");
+  $("v-tech").onchange = e => { S.madeTech = e.target.value; render(); };
+
+  seg("f-level", "level");
+  seg("f-counting", "counting");
+  $("f-techlevel").onchange = e => { S.techLevel = e.target.value; render(); };
+  $("f-y0").onchange = e => { S.y0 = +e.target.value; if (S.y0 > S.y1) { S.y1 = S.y0; $("f-y1").value = S.y1; } render(); };
+  $("f-y1").onchange = e => { S.y1 = +e.target.value; if (S.y1 < S.y0) { S.y0 = S.y1; $("f-y0").value = S.y0; } render(); };
+  $("f-mfg").onchange = e => { S.mfg = e.target.value; render(); };
+  $("p-tech").onchange = e => { S.profTech = e.target.value; render(); };
+  $("g-tech").onchange = e => { S.gainTech = e.target.value; render(); };
+  $("m-tech").onchange = e => { S.mapTech = e.target.value; render(); };
+  $("m-measure").onchange = e => { S.measure = e.target.value; render(); };
+  $("r-tech").onchange = e => { S.rankTech = e.target.value; render(); };
+  $("r-by").onchange = e => { S.rankBy = e.target.value; render(); };
+  $("p-region").onchange = e => {
+    const L = D.levels[S.level], i = L.names.indexOf(e.target.value);
+    if (i >= 0) { S.region[S.level] = i; render(); }
+  };
+  $("nav").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    S.tab = b.dataset.tab;
+    document.querySelectorAll("#nav button").forEach(x => x.classList.toggle("active", x === b));
+    document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x.id === "tab-" + S.tab));
+    $("filters").style.display = (S.tab === "gap" || S.tab === "find" || S.tab === "made") ? "none" : "";
+    render();
+    window.dispatchEvent(new Event("resize"));
+  });
+  // counties: unpack the boundaries on first use only
+  const origRender = render;
+  render = async function () { if (S.level === "county" && !COUNTIES) COUNTIES = await unpack("counties-b64"); origRender(); };
+  $("loading").remove();
+  render();
+}
+main().catch(err => { $("loading").textContent = "Could not load the data: " + err; console.error(err); });
+</script>
+</body>
+</html>

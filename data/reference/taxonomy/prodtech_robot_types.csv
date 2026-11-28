@@ -1,0 +1,8 @@
+type_code,type_name,cpc_prefixes,note
+R1,"Robot arms, grippers & manipulators",B25J,Main CPC code of an A1 (6.1) application; longest prefix wins (G05D1/ before G05D)
+R2,Mobile robots & autonomous navigation,G05D1/,Main CPC code of an A1 (6.1) application; longest prefix wins (G05D1/ before G05D)
+R3,Surgical robots,A61B34/30;A61B34/32;A61B34/35;A61B34/37;A61B34/70;A61B34/71;A61B34/72;A61B34/73;A61B34/74;A61B34/76,Main CPC code of an A1 (6.1) application; longest prefix wins (G05D1/ before G05D)
+R4,Warehouse & logistics robots,B65G1/137;B65G47/90;B65G47/91;B66F9/063,Main CPC code of an A1 (6.1) application; longest prefix wins (G05D1/ before G05D)
+R5,Legged robots,B62D57/02;B62D57/032,Main CPC code of an A1 (6.1) application; longest prefix wins (G05D1/ before G05D)
+R6,Control systems & factory automation,G05B;G06N3/008,Main CPC code of an A1 (6.1) application; longest prefix wins (G05D1/ before G05D)
+R7,Other controllers,G05D;G05F,Main CPC code of an A1 (6.1) application; longest prefix wins (G05D1/ before G05D)

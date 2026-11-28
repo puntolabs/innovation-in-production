@@ -1,0 +1,22 @@
+subcategory_code,naics,weight,status,note
+1.1,334413,1,draft,Semiconductors and related devices - Marti to check against the NAICS manual
+1.1,333242,1,draft,Semiconductor machinery
+1.2,333314,1,draft,Optical instruments and lenses
+3.1,335911,1,draft,Storage batteries (NAICS 2022: part of 335910; the CBP API keeps NAICS 2017 codes through 2023)
+3.1,335912,1,draft,Primary batteries (NAICS 2022: part of 335910)
+3.3,333611,1,draft,Turbines and turbine generators (PV cells sit inside 334413; left out)
+4.1,331,1,draft,Primary metals
+4.3,3252,1,draft,Resins and synthetic rubber
+4.3,326,1,draft,Plastics and rubber products
+5.3,3254,1,draft,Pharmaceuticals and medicines
+5.4,3391,1,draft,Medical equipment and supplies
+5.4,334510,1,draft,Electromedical apparatus
+6.1,334513,1,draft,Industrial process control instruments
+6.1,333249,1,draft,Other industrial machinery (includes industrial robots per the NAICS index) - verify
+6.3,3335,1,draft,Metalworking machinery
+7.1,3364,1,draft,Aerospace products and parts
+7.3,3361,1,draft,Motor vehicles
+7.3,3362,1,draft,Motor vehicle bodies and trailers
+7.3,3363,1,draft,Motor vehicle parts
+7.3,3365,1,draft,Railroad rolling stock
+7.3,3366,1,draft,Ships and boats

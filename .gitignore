@@ -1,0 +1,23 @@
+.venv/
+data/raw/
+data/interim/
+data/processed/
+data/warehouse/
+data/app/
+.ipynb_checkpoints/
+__pycache__/
+.env
+
+# data too large for git (39 GB) or rebuilt by the pipeline; data/reference/ (taxonomy CSVs, CPC titles, CBSA files) is kept
+# data/app/ is rebuilt by build_prodtech.py; app/index.html (the page itself) is committed
+
+# secrets and local settings
+.env
+.claude/settings.local.json
+.claude/launch.json
+
+# OS / editor / Office leftovers
+.DS_Store
+.Rhistory
+~$*
+*.tmp

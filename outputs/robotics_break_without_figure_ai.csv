@@ -1,0 +1,13 @@
+version,step,excess_latest,excess_earlier_max,outside,largest_change,earlier_max_pp
+all firms,annual,0.116,0.092,true,+6.2 San Jose-Sunnyvale-S,4.2
+all firms,gap2,0.107,0.089,true,+4.1 San Jose-Sunnyvale-S,3.7
+all firms,2yr,0.114,0.065,true,+5.1 San Jose-Sunnyvale-S,2.6
+without Figure AI,annual,0.106,0.092,true,+4.1 San Jose-Sunnyvale-S,4.2
+without Figure AI,gap2,0.096,0.089,true,+4.2 Orlando-Kissimmee-Sa,4.0
+without Figure AI,2yr,0.104,0.066,true,+4.1 Orlando-Kissimmee-Sa,2.6
+without Digital Global Systems,annual,0.105,0.092,true,+6.8 San Jose-Sunnyvale-S,4.2
+without Digital Global Systems,gap2,0.092,0.089,true,+4.7 San Jose-Sunnyvale-S,3.7
+without Digital Global Systems,2yr,0.1,0.067,true,+5.7 San Jose-Sunnyvale-S,2.6
+without both,annual,0.093,0.092,true,+4.7 San Jose-Sunnyvale-S,4.2
+without both,gap2,0.078,0.089,false,-2.8 Austin-Round Rock-Sa,4.0
+without both,2yr,0.088,0.065,true,+3.4 San Jose-Sunnyvale-S,2.6

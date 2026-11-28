@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where is production technology invented in the US?</title>
+<!-- Template for app/index.html. Edit this file, then run: python3 -m src.html_prodtech  (data is filled in there).
+     Head, styles, glossary tooltips, data unpacking and the metro bubble map come from app/_archive_v1/template.html. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<style>
+  /* Punto Labs house style (estilo-punto-labs): navy + one terracotta accent, Poppins titles, Nunito body */
+  :root {
+    --navy: #0E2742; --terra: #92362A; --ink: #1A1F26; --grey: #52514E; --grey-soft: #8A8F98;
+    --line: #D8DCE3; --border: #C3C9D2; --card: #F7F8FA; --bg: #FFFFFF;
+    --blue: #2A6FBF; --terra-series: #A8432F;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Nunito, system-ui, sans-serif; font-size: 14px; }
+  .page { max-width: 1180px; margin: 0 auto; padding: 14px 24px 32px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .brand { font-family: Poppins, sans-serif; font-weight: 700; color: var(--navy); font-size: 13px; letter-spacing: .02em; }
+  nav { display: flex; gap: 22px; margin-top: 14px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  nav button { background: none; border: 0; padding: 8px 0; font: 700 12px Nunito, sans-serif; color: var(--grey-soft);
+               cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; letter-spacing: .02em; text-transform: uppercase; }
+  nav button.active { color: var(--navy); border-bottom-color: var(--terra); }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: flex-end; padding: 12px 0 10px; border-bottom: 1px solid var(--line); }
+  .f { display: flex; flex-direction: column; gap: 4px; }
+  .f > label, .f > span { font-size: 11px; font-weight: 700; color: var(--grey); }
+  select, input[type=text] { font: 13px Nunito, sans-serif; color: var(--ink); border: 1px solid var(--border); border-radius: 3px;
+                             padding: 5px 8px; background: #fff; min-width: 0; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 3px; overflow: hidden; }
+  .seg button { font: 13px Nunito, sans-serif; border: 0; background: #fff; color: var(--ink); padding: 5px 10px; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--border); }
+  .seg button.on { background: var(--navy); color: #fff; font-weight: 700; }
+  .seg button:disabled { color: var(--grey-soft); cursor: default; }
+  .check { display: flex; align-items: center; gap: 6px; font-size: 13px; padding-bottom: 6px; }
+  .check small { color: var(--grey-soft); }
+  .tab { display: none; } .tab.active { display: block; }
+  .tabfilters { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 14px 0 0; }
+  h1 { font: 700 22px/1.25 Poppins, sans-serif; color: var(--navy); margin: 18px 0 4px; }
+  .sub { font-size: 13px; color: var(--grey); margin: 0 0 8px; }
+  .rule { border: 0; border-top: 1px solid var(--navy); margin: 8px 0 12px; }
+  .chart { width: 100%; height: 560px; }
+  .chart.map { height: auto; aspect-ratio: 16 / 10; max-height: 640px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .cols .chart { height: 400px; }
+  h3 { font: 700 13px Nunito, sans-serif; color: var(--ink); margin: 4px 0 0; }
+  h3 + .sub { margin-top: 2px; }
+  .legendnote { font-size: 12px; color: var(--grey); margin: 6px 0 0; }
+  .mapwrap { position: relative; }
+  /* concentration card (Map), stat tiles (profile), interpretation lines */
+  .card { background: var(--card); border-left: 3px solid var(--navy); padding: 9px 14px; margin: 0 0 10px; font-size: 13px; line-height: 1.5; }
+  .card b { color: var(--navy); }
+  .card .warn { display: block; color: var(--terra); font-weight: 700; }
+  .card small { color: var(--grey-soft); }
+  .interp { font-size: 14px; color: var(--ink); margin: 8px 0 0; line-height: 1.5; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 10px 0 4px; }
+  .tile .v { font: 700 26px/1.1 Poppins, sans-serif; color: var(--navy); }
+  .tile .l { font-size: 12px; color: var(--grey); }
+  h2.find { font: 700 17px/1.3 Poppins, sans-serif; color: var(--navy); margin: 26px 0 2px; }
+  .wip { display: inline-block; font: 700 10px Nunito, sans-serif; letter-spacing: .05em; text-transform: uppercase;
+         color: var(--terra); border: 1px solid var(--terra); border-radius: 3px; padding: 1px 6px; vertical-align: middle; margin-left: 6px; }
+  .caveats { font-size: 12px; color: var(--grey); line-height: 1.55; margin: 10px 0 0; padding-left: 18px; }
+  .caveats li { margin-bottom: 2px; }
+  td.typ { white-space: nowrap; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; }
+  .chart.bars { height: auto; }
+  /* size key for the metro bubbles, drawn to the same scale as the map */
+  .sizekey { position: absolute; right: 4px; bottom: 6px; background: rgba(255,255,255,.92); padding: 6px 8px 4px;
+             font-size: 11px; color: var(--ink); pointer-events: none; }
+  .sizekey-static { position: static; display: inline-block; margin-top: 4px; }
+  .sizekey b { display: block; font-size: 12px; margin-bottom: 2px; }
+  .sizekey svg { display: block; overflow: visible; }
+  .note { font-size: 11px; color: var(--grey-soft); margin-top: 18px; line-height: 1.5; border-top: 1px solid var(--line); padding-top: 8px; }
+  .note b { color: var(--grey); }
+  /* house table: navy header, card-coloured stub, horizontal rules only, numbers right-aligned */
+  table { border-collapse: collapse; width: 100%; font-size: 12px; margin-top: 8px; border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy); }
+  th { background: var(--navy); color: #fff; font-weight: 700; text-align: left; padding: 5px 8px; }
+  td { padding: 4px 8px; border-bottom: 1px solid var(--line); }
+  td:first-child, th:first-child { width: 2.5em; }
+  td.stub { background: var(--card); font-weight: 700; }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.muted { color: var(--grey-soft); }
+  .tablewrap { overflow-x: auto; }
+  .placeholder { background: var(--card); border-left: 3px solid var(--navy); padding: 14px 16px; margin-top: 14px; max-width: 760px; line-height: 1.55; }
+  .about { max-width: 760px; line-height: 1.6; font-size: 14px; }
+  .about h2 { font: 700 15px Poppins, sans-serif; color: var(--navy); margin: 20px 0 4px; }
+  #loading { padding: 60px 0; color: var(--grey); }
+  @media (max-width: 760px) {
+    .page { padding: 10px 16px 24px; }
+    .cols { grid-template-columns: 1fr; }
+    .chart { height: 420px; }
+    .chart.map { height: auto; }
+    h1 { font-size: 18px; }
+  }
+</style>
+<style>
+  /* methodology tooltips: (i) button after a label, one shared tooltip */
+  .ginfo { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; margin: 0 0 0 5px; padding: 0;
+           border: 1px solid var(--grey-soft); border-radius: 50%; background: #fff; color: var(--grey); cursor: help;
+           font: italic 700 10px/1 Georgia, "Times New Roman", serif; vertical-align: 1px; flex: none; text-transform: none; letter-spacing: 0; }
+  .ginfo:hover, .ginfo:focus-visible, .ginfo[aria-expanded="true"] { border-color: var(--navy); color: #fff; background: var(--navy); outline: none; }
+  .ginfo:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--terra); }
+  .gtip { position: fixed; z-index: 1000; max-width: 300px; background: #fff; color: var(--ink); border: 1px solid var(--border);
+          border-top: 3px solid var(--navy); border-radius: 3px; box-shadow: 0 6px 18px rgba(14, 39, 66, .18); padding: 9px 12px 10px;
+          font: 400 12.5px/1.5 Nunito, sans-serif; text-align: left; text-transform: none; letter-spacing: 0; white-space: normal; }
+  .gtip b { display: block; font: 700 12.5px/1.3 Poppins, sans-serif; color: var(--navy); margin-bottom: 3px; }
+  .gaxis { position: absolute; z-index: 5; }
+  .ginfo-sample { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border: 1px solid var(--grey-soft);
+                  border-radius: 50%; color: var(--grey); font: italic 700 10px/1 Georgia, serif; vertical-align: 1px; }
+  .glossary dt { font: 700 13px Poppins, sans-serif; color: var(--navy); margin-top: 12px; }
+  .glossary dd { margin: 2px 0 0; font-size: 13px; line-height: 1.55; max-width: 760px; }
+</style>
+<style>
+  /* one-page production technology app: layout added on top of the house style above */
+  /* desktop: the filter bar stays on screen (frozen) for the whole page; phone: it scrolls away (too tall to freeze). */
+  .filters { position: sticky; top: 0; z-index: 21; background: var(--bg); }
+  .areadesc { font-size: 13px; color: var(--ink); line-height: 1.5; margin: 10px 0 0; max-width: 900px; }
+  /* the selected invention area, repeated in the profile above its own numbers (terracotta highlight) */
+  .areachip { display: inline-block; font: 700 13px/1.4 Poppins, sans-serif; color: #fff; background: var(--terra); border-radius: 12px;
+              padding: 1px 11px; vertical-align: 2px; }
+  .areachip.flash { animation: chipflash 1.2s ease-out 1; }
+  @keyframes chipflash { 0% { box-shadow: 0 0 0 0 rgba(146, 54, 42, .55); transform: scale(1.08); }
+                         60% { box-shadow: 0 0 0 8px rgba(146, 54, 42, 0); transform: scale(1); } 100% { box-shadow: none; } }
+  @media (prefers-reduced-motion: reduce) { .areachip.flash { animation: none; } }
+  .ppart { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--line); }
+  h3.partlab { font: 700 14px/1.3 Poppins, sans-serif; color: var(--navy); margin: 0 0 6px; }
+  h3.partlab .areachip { font-size: 14px; margin-left: 2px; }
+  .ppart .pcols { margin-top: 10px; }
+  .blocks { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 28px; margin-top: 6px; }
+  #profile { scroll-margin-top: calc(var(--fh, 0px) + 8px); }
+  h2.blk { font: 700 16px/1.3 Poppins, sans-serif; color: var(--navy); margin: 22px 0 2px; }
+  h2.blk .num { color: var(--terra); margin-right: 6px; }
+  .blocks .interp, #p-interp { margin: 4px 0 6px; }
+  #rank-chart { width: 100%; }
+  [hidden] { display: none !important; }   /* the hidden attribute wins over grid/flex rules */
+  .bigmark { color: var(--terra); font-weight: 700; }
+  .tile .t { font: 700 11px/1.3 Nunito, sans-serif; color: var(--grey); margin-bottom: 2px; }
+  .tile .v .big { color: var(--terra); }
+  .tile.dim .v { color: var(--grey-soft); }
+  #p-none a, .card a.arealink { color: var(--navy); font-weight: 700; }
+  /* metro search: small combobox (input + full list, filter as you type, clear button) */
+  .combo { position: relative; }
+  .combo input { width: 100%; padding-right: 30px; }
+  .combo-x { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: var(--grey);
+             font: 400 18px/1 Nunito, sans-serif; cursor: pointer; padding: 2px 6px; }
+  .combo-x:hover, .combo-x:focus-visible { color: var(--navy); }
+  #p-list { position: absolute; left: 0; right: 0; top: 100%; z-index: 30; max-height: 302px; overflow-y: auto; margin: 2px 0 0; padding: 4px 0;
+            list-style: none; background: #fff; border: 1px solid var(--border); border-radius: 3px; box-shadow: 0 6px 18px rgba(14, 39, 66, .15); }
+  #p-list li { padding: 5px 10px; font-size: 13px; line-height: 1.4; color: var(--ink); cursor: pointer; }
+  #p-list li.act { background: var(--card); color: var(--navy); }
+  #p-list li.cur { font-weight: 700; color: var(--navy); }
+  #p-list li.none { color: var(--grey); cursor: default; }
+  #p-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 28px; }
+  .searchrow { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: flex-end; margin: 6px 0 4px; }
+  .searchrow .f { min-width: 260px; flex: 1; max-width: 420px; }
+  #p-empty { color: var(--grey); font-size: 13px; margin: 8px 0; }
+  .pcols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; margin-top: 6px; }
+  #p-lq { width: 100%; height: 300px; }
+  .note.methods { font-size: 12px; color: var(--grey); }
+  .note.methods ul { margin: 6px 0 6px; padding-left: 18px; }
+  .note.methods li { margin-bottom: 3px; }
+  @media (max-width: 760px) {
+    .blocks, .pcols { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    #p-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; }
+    .filters { position: static; }
+    #profile { scroll-margin-top: 8px; }
+    .tile .v { font-size: 22px; }
+    .tiles { gap: 10px 24px; }
+  }
+</style>
+<script>
+// ---------- methodology glossary: texts for the (i) buttons ----------
+// Numbers come from src/config.py via D.meta (built by src/html_prodtech.py).
+function puntoGlossary(V) {
+  return {
+    apps: ["Applications", `US utility patent applications at their first publication, first filed in ${V.window}. Counted once in each metro where at least one inventor lives; the US total counts applications with at least one US inventor.`],
+    share_us: ["US share", "The metro's slice of all US applications in this invention area (inventors anywhere in the US, metros or not). 13% means about 1 in 8 US applications in the invention area comes from inventors in this metro. So what: where the invention is happening in absolute terms, and where a company would find the most inventors and potential partners."],
+    lq: ["Specialization (LQ)", "Specialization (LQ) compares the share of a metro's inventions that fall in this area with the same share for the whole US. LQ 2 means the area takes up twice as large a share of the metro's applications as of all US applications; 1 means the same as the US; 0.5 means half. Above 1.25 we call it more specialized than the US, 0.8 to 1.25 close to the US average, below 0.8 less specialized."],
+    grey: [`Fewer than ${V.min_apps} applications (grey)`, `Too few applications: the share and specialization might be less reliable, because one application more or less moves them a lot. Grey on the map and in the ranking, where they are shown for reference but not ranked.`],
+    drive: ["Who drives it", `Who files the metro's applications in this invention area. One big player: one organization is on at least ${Math.round(100 * V.big_top1)}% of them, or the top two together on at least ${Math.round(100 * V.big_top2)}%, and the second has less than half the first's share. Two big players: the same thresholds, but the second has at least half the first's share. Many players: neither threshold is met. A metro that depends on one or two players can move fast when one of them grows or cuts back (as in Albany when GlobalFoundries and IBM cut back). Checked only for metros with at least ${V.min_apps} applications. Organization names are not merged, so two names of the same company (or a company and its subsidiary filing together) can count as two players.`],
+    orgs: ["Organizations", "The applicants named on the application (companies, universities, labs). Names are cleaned (upper case, no Inc/LLC/Corp) but not merged, so \"IBM\" and \"International Business Machines\" can appear as two rows. An application that names several organizations counts for each of them, so shares can add up to more than 100%; applications that name none are counted as \"no organization listed\"."],
+    area: ["Invention areas", "Invention areas group patent classes (CPC codes) by what an invention is or does: a product, a process, a piece of equipment or an application. They are not industries, and most areas contain several technologies. Each application counts in one area only, the one of its main patent class. Built with Punto Labs' taxonomy of production technologies, based on the World Intellectual Property Organization's technology classification."],
+    window: ["Time window", `Inventions first filed between ${V.first_month} and ${V.last_month}. Applications become public about 18 months after they are first filed, so later filings are mostly not public yet. The most recent months are less complete: about ${Math.round(100 * V.cov_first)}% of ${V.first_month} filings are visible today, against about ${Math.round(100 * V.cov_last)}% of ${V.last_month} filings. Data published through ${V.last_pub}.`],
+    robot: ["Robotics by type", "Robotics has no subcategories in the taxonomy, so its applications are grouped by their main patent class (CPC code): robot arms and grippers (B25J), mobile robots (G05D1), surgical robots (A61B34), warehouse and logistics robots (B65G, B66F), legged robots (B62D57), control systems and factory automation (G05B, G06N3/008), and other controllers (rest of G05D, G05F)."],
+    metro: ["Metro areas", "Census Metropolitan Statistical Areas (2023 delineation). Micropolitan areas and rural areas are not shown, but their inventors stay in the US totals."],
+  };
+}
+let GLOSSARY = {};
+// gi("lq") -> the (i) button HTML to put after a label
+function gi(key) {
+  const t = (GLOSSARY[key] || [key])[0].replace(/"/g, "&quot;");
+  return `<button type="button" class="ginfo" data-g="${key}" aria-label="What is this: ${t}" aria-describedby="gtip" aria-expanded="false">i</button>`;
+}
+function glossaryHTML() {   // About tab: every entry, alphabetical
+  return `<dl class="glossary">` + Object.values(GLOSSARY).slice().sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([t, x]) => `<dt>${t}</dt><dd>${x}</dd>`).join("") + `</dl>`;
+}
+// axisInfo("v-chart", {x: "lq_both", y: "lq_both"}): (i) buttons after Plotly axis titles, re-placed on every redraw
+function axisInfo(id, keys) {
+  const gd = document.getElementById(id); if (!gd) return;
+  gd._gkeys = keys;
+  const place = () => {
+    gd.querySelectorAll(":scope > .gaxis").forEach(b => b.remove());
+    const box = gd.getBoundingClientRect();
+    for (const ax of ["x", "y"]) {
+      const k = (gd._gkeys || {})[ax]; if (!k) continue;
+      const t = gd.querySelector(`.g-${ax}title text`) || gd.querySelector(`.${ax}title`); if (!t || !t.textContent) continue;
+      const r = t.getBoundingClientRect(), w = document.createElement("span");
+      w.className = "gaxis"; w.innerHTML = gi(k);
+      if (ax === "x") { w.style.left = Math.min(r.right - box.left + 1, box.width - 17) + "px"; w.style.top = (r.top - box.top + (r.height - 15) / 2) + "px"; }
+      else { w.style.left = (r.left - box.left + (r.width - 15) / 2 - 5) + "px"; w.style.top = Math.max(0, r.top - box.top - 19) + "px"; }
+      gd.appendChild(w);
+    }
+  };
+  if (getComputedStyle(gd).position === "static") gd.style.position = "relative";
+  if (!gd._gbound && gd.on) { gd.on("plotly_afterplot", place); gd._gbound = true; }
+  requestAnimationFrame(place);
+}
+// <i data-gi="key"></i> placeholders in static markup become (i) buttons
+function glossaryFill(root) { (root || document).querySelectorAll("i[data-gi]").forEach(el => { el.outerHTML = gi(el.dataset.gi); }); }
+function glossaryInit(V) {
+  GLOSSARY = puntoGlossary(V || {});
+  if (window._gwired) return;
+  window._gwired = true;
+  const tip = document.createElement("div");
+  tip.id = "gtip"; tip.className = "gtip"; tip.setAttribute("role", "tooltip"); tip.hidden = true;
+  document.body.appendChild(tip);
+  let owner = null, pinned = false;
+  const show = (btn, pin) => {
+    const e = GLOSSARY[btn.dataset.g]; if (!e) return;
+    if (owner && owner !== btn) owner.setAttribute("aria-expanded", "false");
+    owner = btn; pinned = !!pin; btn.setAttribute("aria-expanded", "true");
+    tip.innerHTML = `<b>${e[0]}</b>${e[1]}`; tip.hidden = false;
+    const r = btn.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    const w = Math.min(300, vw - 16); tip.style.maxWidth = w + "px";
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(r.left - 10, vw - tw - 8)) + "px";
+    tip.style.top = (r.bottom + 6 + th > vh && r.top - 6 - th > 0 ? r.top - 6 - th : r.bottom + 6) + "px";
+  };
+  const hide = () => { tip.hidden = true; pinned = false; if (owner) owner.setAttribute("aria-expanded", "false"); owner = null; };
+  const btnOf = e => e.target.closest && e.target.closest(".ginfo");
+  document.addEventListener("mouseover", e => { const b = btnOf(e); if (b && !pinned) show(b, false); });
+  document.addEventListener("mouseout", e => { const b = btnOf(e); if (b && b === owner && !pinned) hide(); });
+  document.addEventListener("focusin", e => { const b = btnOf(e); if (b) show(b, pinned && b === owner); });
+  document.addEventListener("focusout", e => { const b = btnOf(e); if (b && b === owner && !pinned) hide(); });
+  document.addEventListener("click", e => {
+    const b = btnOf(e);
+    if (b) { e.preventDefault(); e.stopPropagation(); if (pinned && b === owner) hide(); else show(b, true); return; }
+    if (!tip.hidden && !tip.contains(e.target)) hide();
+  }, true);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !tip.hidden) { const o = owner; hide(); if (o) o.focus(); } });
+  // close a tooltip whose button was redrawn away (e.g. the story moved to another step)
+  window.glossaryHideDetached = () => { if (!tip.hidden && (!owner || !owner.isConnected)) hide(); };
+  window.addEventListener("scroll", () => { if (!tip.hidden && !pinned) hide(); }, { passive: true });
+}
+</script>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <div class="brand">PUNTO LABS</div>
+  </div>
+
+  <h1>Where is production technology invented in the US?</h1>
+  <p class="sub" id="subtitle"><span id="subtitle-t">Patent applications first filed May 2024 – April 2025, by invention area and where the inventors live</span><i data-gi="window"></i></p>
+
+  <!-- (1) filter bar: applies to the whole page -->
+  <div class="filters" id="filters">
+    <div class="f"><label for="f-area">Invention area<i data-gi="area"></i></label><select id="f-area"></select></div>
+    <div class="f"><span>Measure</span>
+      <div class="seg" id="f-measure"><button data-v="share" class="on">US share</button><button data-v="lq">Specialization (LQ)</button></div></div>
+  </div>
+  <p class="areadesc" id="f-desc"></p>
+
+  <div id="loading">Loading data…</div>
+
+  <div class="blocks">
+    <!-- Block 1: map -->
+    <section>
+      <h2 class="blk"><span class="num">1</span><span id="m-title">Map of US metros</span></h2>
+      <p class="interp" id="m-interp"></p>
+      <div class="mapwrap"><div class="chart map" id="m-chart"></div><div class="sizekey" id="m-sizekey" hidden></div></div>
+      <p class="legendnote" id="m-legend"></p>
+    </section>
+    <!-- Block 2: ranking -->
+    <section>
+      <h2 class="blk"><span class="num">2</span><span id="r-title">Ranking</span></h2>
+      <p class="interp" id="r-interp"></p>
+      <div class="chart bars" id="rank-chart"></div>
+      <p class="legendnote" id="r-legend"></p>
+    </section>
+  </div>
+
+  <!-- Block 3: metro profile -->
+  <section id="profile">
+    <h2 class="blk"><span class="num">3</span><span id="p-title">Metro profile</span></h2>
+    <div class="searchrow">
+      <div class="f"><label for="p-search" id="p-search-label">Find a metro (type to search)<i data-gi="metro"></i></label>
+        <div class="combo">
+          <input type="text" id="p-search" role="combobox" aria-expanded="false" aria-controls="p-list" aria-autocomplete="list"
+                 autocomplete="off" spellcheck="false" placeholder="e.g. Pittsburgh, PA">
+          <button type="button" class="combo-x" id="p-clear" aria-label="Clear the metro search" hidden>×</button>
+          <ul id="p-list" role="listbox" aria-labelledby="p-search-label" hidden></ul>
+        </div></div>
+    </div>
+    <p id="p-empty">Click a metro on the map or in the ranking, or search for one, to see what it is strong in and who drives it.</p>
+    <div id="p-body" hidden>
+      <p class="sub" id="p-sub"></p>
+      <p class="interp" id="p-interp"></p>
+      <div class="ppart">
+        <h3 class="partlab">Across the 7 invention areas</h3><p class="sub" id="p-lq-sub"></p>
+        <div class="chart" id="p-lq"></div>
+      </div>
+      <div class="ppart">
+        <h3 class="partlab" id="p-part1"></h3>
+        <div class="card" id="p-none" hidden></div>
+        <div class="tiles" id="p-tiles"></div>
+        <div class="pcols" id="p-cols">
+          <div id="p-subs-col">
+            <h3 id="p-sub-title"></h3><p class="sub" id="p-sub-sub"></p>
+            <div class="tablewrap"><table id="p-subs"></table></div>
+            <p class="legendnote" id="p-sub-note"></p>
+          </div>
+          <div id="p-orgs-col">
+            <h3 id="p-org-title"></h3><p class="sub" id="p-org-sub"></p>
+            <div class="tablewrap"><table id="p-orgs"></table></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Block 4: methods note -->
+  <section>
+    <h2 class="blk"><span class="num">4</span>Methodology</h2>
+    <div class="note methods" id="methods"></div>
+  </section>
+</div>
+
+<script id="data-b64" type="application/octet-stream">__DATA_B64__</script>
+<script>
+"use strict";
+// ---------- palette (estilo-punto-labs) ----------
+const C = { navy: "#0E2742", terra: "#92362A", ink: "#1A1F26", grey: "#52514E", greySoft: "#8A8F98",
+            line: "#D8DCE3", border: "#C3C9D2", card: "#F7F8FA", blue: "#2A6FBF", blueLight: "#A9C5E8", terraS: "#A8432F",
+            noData: "#D8DCE3" };
+// LQ: diverging on log2 around 1, capped 0.25-4. Terracotta below the US average, blue above, light neutral at 1.
+const LQ_TICKS = [0.25, 0.5, 1, 2, 4];
+const LQ_SCALE = [[0, C.terraS], [0.5, "#F2F3F5"], [1, C.blue]];
+const FONT = { family: "Nunito, sans-serif", size: 12, color: C.ink };
+const PLOT_CFG = { displayModeBar: false, responsive: true };
+const HOVERLABEL = { font: { family: "Nunito, sans-serif", size: 12 }, bgcolor: "#fff", bordercolor: C.border };
+
+let D = null, MIN = 20;
+const S = { area: null, measure: "share", metro: null, hover: null };   // area: first in display order (set in main)
+
+// ---------- unpack embedded data ----------
+async function unpack(id) {
+  const b64 = document.getElementById(id).textContent.trim();
+  const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const stream = new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return JSON.parse(await new Response(stream).text());
+}
+
+// ---------- helpers ----------
+const $ = id => document.getElementById(id);
+const log2 = Math.log2;
+const clip = (x, a, b) => Math.max(a, Math.min(b, x));
+const fmtN = x => Math.round(x).toLocaleString("en-US");   // applications: whole numbers, thousands separators
+const fmtPct = (x, d) => (100 * x).toFixed(d === undefined ? (x < 0.01 ? 2 : 1) : d) + "%";
+const fmtLQ = x => (x !== null && isFinite(x)) ? x.toFixed(2) : "–";
+const lqWord = x => x === null || !isFinite(x) ? "" : x > 1.25 ? "more specialized than the US" : x >= 0.8 ? "close to the US average" : "less specialized than the US";
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+function shortMetro(name) { const [p, st] = name.split(", "); return p.split("-")[0] + (st ? ", " + st.split("-")[0] : ""); }
+const plural = (n, one, many) => n === 1 ? one : many;
+function listWords(a) { return a.length <= 1 ? (a[0] || "") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+
+// ---------- data access ----------
+let TIDX = {};                                   // tech code -> index in D.techs / D.cells
+const tech = code => D.techs[TIDX[code]];        // [code (taxonomy), name, level, area_code, in_scope, description, display code]
+const areaRow = code => D.areas.find(f => f[0] === code);
+const nM = () => D.metros.ids.length;
+function cell(code, r) {          // metro r x technology: {apps, share, lq, small}
+  const a = D.cells[TIDX[code]], i = 4 * r;
+  return { r, apps: a[i], share: a[i + 1], lq: a[i + 2], small: a[i + 3] === 1 };
+}
+function metroRows(code) {        // every metro with at least one application in the technology
+  const out = [];
+  for (let r = 0; r < nM(); r++) { const c = cell(code, r); if (c.apps > 0) out.push(c); }
+  return out;
+}
+function orgCell(area, r) {
+  const x = ((D.orgs.cells[area] || {})[String(r)]);
+  if (!x) return null;
+  return { apps: x[0], noOrg: x[1], top1: x[2], second: x[3], top2: x[4], drive: x[5],   // drive: 1 one big player, 2 two, 0 many, -1 too few
+           top: x[6].map(([n, a, s]) => ({ name: D.orgs.names[n], apps: a, share: s })) };
+}
+const value = c => S.measure === "share" ? c.share : c.lq;
+function ranking() {
+  return metroRows(S.area).filter(c => !c.small).sort((a, b) => value(b) - value(a) || a.r - b.r);
+}
+const areaName = () => areaRow(S.area)[1];
+const areaLower = () => areaName().replace(/^./, s => s.toLowerCase());
+
+// ---------- filter bar ----------
+function renderFilters() {
+  const f = areaRow(S.area);
+  $("f-desc").textContent = f[3];
+  $("f-measure").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === S.measure));
+}
+
+// ---------- Block 1: map ----------
+// Bubble-size key with plotly's own area scaling (sizemode "area": radius = sqrt(value / 2 / sizeref)), labels in % of US.
+function drawSizeKey(maxP, sizeref) {
+  const step = Math.pow(10, Math.floor(Math.log10(maxP)));
+  const top = [5, 2, 1].map(k => k * step).find(v => v <= maxP) || step;
+  const rad = v => Math.max(Math.sqrt(v / 2 / sizeref), 1.5);
+  const vals = [top];
+  for (const v of [top / 10, top / 100]) if (v >= 0.1 && 2 * (rad(vals[vals.length - 1]) - rad(v)) >= 12) vals.push(v);
+  const R = rad(vals[0]), w = 2 * R + 60, h = 2 * R + 4;
+  const parts = vals.map(v => {
+    const r = rad(v), cy = h - 2 - r, ty = h - 2 - 2 * r;
+    return `<circle cx="${R + 1}" cy="${cy}" r="${r}" fill="none" stroke="${C.greySoft}" stroke-width="1"/>` +
+           `<line x1="${R + 1}" y1="${ty}" x2="${2 * R + 10}" y2="${ty}" stroke="${C.border}" stroke-width="1"/>` +
+           `<text x="${2 * R + 13}" y="${ty + 4}" font-family="Nunito, sans-serif" font-size="11" fill="${C.ink}">${v}%</text>`;
+  }).join("");
+  $("m-sizekey").innerHTML = `<b>US share</b><svg width="${w}" height="${h}">${parts}</svg>`;
+  $("m-sizekey").hidden = false;
+}
+const lqColorbar = { title: { text: "LQ", font: FONT }, tickvals: LQ_TICKS.map(log2), ticktext: LQ_TICKS.map(String),
+                     thickness: 12, len: 0.55, outlinewidth: 0, tickfont: FONT, x: 0.98 };
+function hoverText(c) {
+  return `<b>${esc(D.metros.names[c.r])}</b><br>${fmtN(c.apps)} applications<br>US share ${fmtPct(c.share)}<br>LQ ${fmtLQ(c.lq)}` +
+         (c.small ? `<br><i>fewer than ${MIN} applications</i>` : "");
+}
+function mapHighlight() {          // ring on the hovered metro (from either block) and the open profile's metro
+  const rs = [S.hover, S.metro].filter((x, i, a) => x !== null && a.indexOf(x) === i);
+  return { lat: rs.map(r => D.metros.lat[r]), lon: rs.map(r => D.metros.lon[r]) };
+}
+function renderMap() {
+  const rows = metroRows(S.area).sort((a, b) => b.share - a.share);
+  const maxP = Math.max(0.1, ...rows.map(c => 100 * c.share)), sizeref = 2 * maxP / (44 * 44);
+  const small = rows.filter(c => c.small), large = rows.filter(c => !c.small);
+  const bubble = (arr, extra) => Object.assign({ type: "scattergeo", lat: arr.map(c => D.metros.lat[c.r]), lon: arr.map(c => D.metros.lon[c.r]),
+    text: arr.map(hoverText), hoverinfo: "text", customdata: arr.map(c => c.r) }, extra);
+  const size = arr => arr.map(c => 100 * c.share);
+  const largeMarker = S.measure === "share"
+    ? { size: size(large), sizemode: "area", sizeref, sizemin: 3, color: C.navy, opacity: 0.75, line: { width: 0.6, color: "#fff" } }
+    : { size: size(large), sizemode: "area", sizeref, sizemin: 3, color: large.map(c => log2(clip(c.lq, 0.25, 4))), colorscale: LQ_SCALE,
+        cmin: -2, cmax: 2, colorbar: lqColorbar, line: { width: 0.6, color: C.greySoft }, opacity: 0.92 };
+  const hl = mapHighlight();
+  const traces = [
+    bubble(small, { name: `Fewer than ${MIN} applications`, marker: { size: size(small), sizemode: "area", sizeref, sizemin: 2, color: C.border, line: { width: 0 } } }),
+    bubble(large, { name: "Metro area", showlegend: false, marker: largeMarker }),
+    { type: "scattergeo", lat: hl.lat, lon: hl.lon, hoverinfo: "skip", showlegend: false, mode: "markers",
+      marker: { size: 16, color: "rgba(0,0,0,0)", line: { width: 2.5, color: C.navy } } },
+  ];
+  const lay = { font: FONT, margin: { l: 0, r: 0, t: 0, b: 0 }, paper_bgcolor: "#fff", showlegend: true,
+    legend: { orientation: "h", x: 0, y: 0.02, font: FONT, itemsizing: "constant" },
+    geo: { scope: "usa", showland: true, landcolor: "#fff", subunitcolor: C.line, countrycolor: C.border, showlakes: false, bgcolor: "#fff" },
+    hoverlabel: HOVERLABEL };
+  Plotly.react("m-chart", traces, lay, PLOT_CFG);
+  drawSizeKey(maxP, sizeref);
+  $("m-title").textContent = `Where is ${areaLower()} invented?`;
+  // interpretation line (computed from the data)
+  const top = ranking();
+  if (!top.length) $("m-interp").textContent = `No metro has ${MIN} or more applications in ${areaLower()}.`;
+  else if (S.measure === "share") {
+    const t = top[0], n = Math.round(1 / t.share);
+    $("m-interp").textContent = `${shortMetro(D.metros.names[t.r])} holds ${fmtPct(t.share, 0)} of US ${areaLower()} applications: about 1 in ${n}.`;
+  } else {
+    const t = top[0];
+    $("m-interp").textContent = `${areaName()} is ${t.lq.toFixed(1)} times as large a share of ${shortMetro(D.metros.names[t.r])}'s inventions as of the US's.`;
+  }
+  $("m-legend").innerHTML = (S.measure === "share"
+    ? `Bubble size = the metro's share of US applications in the invention area${gi("share_us")}.`
+    : `Bubble size = share of US applications; colour = specialization: blue above the US average (LQ 1), terracotta below${gi("lq")}.`) +
+    ` Grey = fewer than ${MIN} applications${gi("grey")}. Click a bubble to open the metro's profile.`;
+}
+
+// ---------- Block 2: ranking ----------
+// Always D.meta.top_metros bars: first the metros with at least MIN applications, ranked by the selected measure; if
+// there are fewer, the rest are the metros under MIN with the most applications (grey, unranked, never filled by LQ).
+let RANK = [];                     // bars in plot order: {r, ..., grey}
+const BADGE = { 1: "①", 2: "②" };  // one / two big players (who drives it)
+function rankBars() {
+  const N = D.meta.top_metros, all = ranking(), ranked = all.slice(0, N);
+  const fill = ranked.length < N
+    ? metroRows(S.area).filter(c => c.small).sort((a, b) => b.apps - a.apps || a.r - b.r).slice(0, N - ranked.length) : [];
+  return { all, ranked, fill };
+}
+const barColor = c => c.grey ? (c.r === S.hover || c.r === S.metro ? C.greySoft : C.border)
+                             : (c.r === S.hover || c.r === S.metro ? C.navy : C.blue);
+function renderRank() {
+  const { all, ranked, fill } = rankBars();
+  const bars = ranked.map(c => Object.assign({}, c, { grey: false })).concat(fill.map(c => Object.assign({}, c, { grey: true })));
+  RANK = bars;
+  const k = ranked.length, ypos = bars.map((c, i) => c.grey ? i + 2 : i);   // slots k, k + 1 = the divider label
+  const label = (c, i) => {
+    const o = orgCell(S.area, c.r), big = !c.grey && o && (o.drive === 1 || o.drive === 2) ? o.drive : 0;
+    return (c.grey ? "" : `${i + 1}. `) + esc(shortMetro(D.metros.names[c.r])) + (big ? ` <span style="color:${C.terra};font-weight:700">${BADGE[big]}</span>` : "");
+  };
+  const txt = c => (S.measure === "share" ? fmtPct(c.share) : fmtLQ(c.lq)) + ` · ${fmtN(c.apps)} applications`;
+  const xs = bars.map(c => S.measure === "share" ? 100 * c.share : c.lq);
+  const xmax = Math.max(1, ...xs) * 2.25;   // room for "18.9% · 291 applications" outside the bar
+  const shapes = S.measure === "lq" ? [{ type: "line", x0: 1, x1: 1, yref: "paper", y0: 0, y1: 1, line: { color: C.greySoft, width: 1, dash: "dot" } }] : [];
+  const annotations = [];
+  if (fill.length) {
+    shapes.push({ type: "line", xref: "paper", x0: 0, x1: 1, y0: k - 0.45, y1: k - 0.45, line: { color: C.border, width: 1 } });
+    annotations.push({ xref: "paper", x: 0, y: k + 0.5, xanchor: "left", yanchor: "middle", showarrow: false, align: "left",
+                       text: `Fewer than ${MIN} applications:<br>shown for reference, not ranked`, font: { family: "Nunito, sans-serif", size: 10.5, color: C.grey } });
+  }
+  const nSlots = bars.length + (fill.length ? 2 : 0);
+  Plotly.react("rank-chart", [{ type: "bar", orientation: "h", y: ypos, x: xs, customdata: bars.map(c => c.r),
+      marker: { color: bars.map(barColor) }, text: bars.map(txt), textposition: "outside", cliponaxis: false, textfont: { family: "Nunito, sans-serif", size: 11, color: C.ink },
+      hovertext: bars.map(hoverText), hoverinfo: "text" }], {
+    font: FONT, height: 46 + 24 * Math.max(nSlots, 1), margin: { l: 10, r: 10, t: 4, b: 36 }, paper_bgcolor: "#fff", plot_bgcolor: "#fff",
+    bargap: 0.28, shapes, annotations,
+    yaxis: { autorange: "reversed", automargin: true, tickvals: ypos, ticktext: bars.map(label), tickfont: FONT, fixedrange: true,
+             showgrid: false, zeroline: false, range: [nSlots - 0.5, -0.5] },
+    xaxis: { title: { text: S.measure === "share" ? "Share of US applications (%)" : "Specialization (LQ, 1 = US average)" }, showgrid: false,
+             zeroline: true, zerolinecolor: C.border, zerolinewidth: 1, range: [0, xmax], fixedrange: true },
+    hoverlabel: HOVERLABEL }, PLOT_CFG);
+  $("r-title").textContent = `Top ${D.meta.top_metros} metros by ${S.measure === "share" ? "US share" : "specialization"}`;
+  if (!k) $("r-interp").textContent = `No metro has ${MIN} or more applications in ${areaLower()}, so none is ranked.`;
+  else if (S.measure === "share") {
+    const sum = ranked.reduce((s, c) => s + c.share, 0);
+    $("r-interp").textContent = `The ${k} ranked metros hold ${fmtPct(sum, 0)} of US ${areaLower()} applications; ${shortMetro(D.metros.names[ranked[0].r])} alone holds ${fmtPct(ranked[0].share, 0)}.`;
+  } else {
+    const n = all.filter(c => c.lq > 1.25).length;
+    $("r-interp").textContent = `${n} of the ${all.length} metros with at least ${MIN} applications are more specialized than the US in ${areaLower()} (LQ above 1.25); ${shortMetro(D.metros.names[ranked[0].r])} leads at ${ranked[0].lq.toFixed(1)}.`;
+  }
+  const nBig = ranked.filter(c => { const o = orgCell(S.area, c.r); return o && (o.drive === 1 || o.drive === 2); }).length;
+  $("r-legend").innerHTML = `Ranked: metros with at least ${MIN} applications in the invention area.` +
+    (fill.length ? ` Grey: metros with fewer, shown for reference${gi("grey")}.` : "") +
+    (nBig ? ` <span class="bigmark">${BADGE[1]}</span> / <span class="bigmark">${BADGE[2]}</span> = one or two big players file most of the metro's applications in this area${gi("drive")}.` : "");
+  axisInfo("rank-chart", { x: S.measure === "share" ? "share_us" : "lq" });
+}
+
+// ---------- hover link between map and ranking ----------
+function setHover(r) {
+  if (S.hover === r) return;
+  S.hover = r;
+  const hl = mapHighlight();
+  Plotly.restyle("m-chart", { lat: [hl.lat], lon: [hl.lon] }, [2]);
+  Plotly.restyle("rank-chart", { "marker.color": [RANK.map(barColor)] }, [0]);
+}
+
+// ---------- Block 3: metro profile ----------
+function openMetro(r, scroll) {
+  S.metro = r; S.hover = null;
+  renderAll();
+  if (scroll) $("profile").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function flashArea() {             // the invention area changed while a profile is open
+  for (const id of ["p-chip"]) {
+    const el = $(id); if (!el) continue;
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  }
+}
+function renderProfile() {
+  const r = S.metro;
+  $("p-empty").hidden = r !== null; $("p-body").hidden = r === null;
+  if (r === null) { $("p-title").textContent = "Metro profile"; return; }
+  const name = D.metros.names[r], short = shortMetro(name), F = D.areas;
+  if (window.comboSync) window.comboSync();
+  $("p-title").textContent = name;
+  $("p-part1").innerHTML = `In <span class="areachip" id="p-chip">${esc(areaName())}</span>`;
+  const fc = F.map(f => Object.assign(cell(f[0], r), { code: f[0], name: f[1] }));
+  const in7 = fc.reduce((s, c) => s + c.apps, 0);
+  const sel = cell(S.area, r);
+  $("p-sub").innerHTML = `Metropolitan Statistical Area · ${fmtN(D.metros.total[r])} applications in all technologies, ${fmtN(in7)} in the 7 invention areas${gi("apps")}`;
+  // interpretation
+  const spec = fc.filter(c => !c.small && c.lq > 1.25).sort((a, b) => b.lq - a.lq);
+  let t = spec.length
+    ? `${short} is more specialized than the US in ${spec.length} of the 7 invention areas: ${listWords(spec.map(c => `${c.name.replace(/^./, s => s.toLowerCase())} (LQ ${c.lq.toFixed(1)})`))}.`
+    : `${short} is not more specialized than the US in any of the 7 invention areas${fc.some(c => !c.small) ? "" : ` (none has ${MIN} or more applications)`}.`;
+  const o = orgCell(S.area, r);
+  if (o && (o.drive === 1 || o.drive === 2) && o.top.length) {
+    t += o.drive === 1
+      ? ` One big player, ${o.top[0].name}, is on ${fmtPct(o.top1, 0)} of the metro's applications in ${areaLower()}: the metro's position depends on it.`
+      : ` Two big players, ${o.top[0].name} and ${o.top[1].name}, are on ${fmtPct(o.top2, 0)} of the metro's applications in ${areaLower()}: the metro's position depends on them.`;
+  }
+  $("p-interp").textContent = t;
+  // "In <area>": nothing (a line naming where its applications are), few (counts only) or 20+ (four tiles)
+  const none = sel.apps === 0, few = !none && sel.small;
+  $("p-none").hidden = !none; $("p-tiles").hidden = none; $("p-cols").hidden = none;
+  if (none) {
+    const where = fc.filter(c => c.apps > 0).sort((a, b) => b.apps - a.apps || a.name.localeCompare(b.name));
+    $("p-none").innerHTML = `No ${esc(areaLower())} applications from inventors in ${esc(short)} in ${D.meta.window}.` +
+      (where.length ? ` Its applications are in: ` + where.map(c => `<a href="#" class="arealink" data-area="${c.code}">${esc(c.name.replace(/^./, s => s.toLowerCase()))}</a> (${fmtN(c.apps)})`).join(", ") + "." : "");
+  }
+  const tile = (v, l, title, dim) => `<div class="tile${dim ? " dim" : ""}">${title ? `<div class="t">${title}</div>` : ""}<div class="v">${v}</div><div class="l">${l}</div></div>`;
+  if (few) {
+    // 1-19 applications: the same tiles, share and specialization in grey (might be less reliable); who drives it not checked
+    const note = ` · fewer than ${MIN} applications, might be less reliable${gi("grey")}`;
+    $("p-tiles").innerHTML = tile(fmtN(sel.apps), `applications in ${areaLower()}${gi("apps")}`) +
+      tile(fmtPct(sel.share), `of US ${areaLower()} applications${note}`, "", true) +
+      tile(fmtLQ(sel.lq), `specialization in ${areaLower()}: ${lqWord(sel.lq)}${note}`, "", true) +
+      tile("–", `too few applications to check${gi("drive")}`, "Who drives it");
+  } else if (!none) {
+    let drive;
+    if (!o || o.drive === -1) drive = tile("–", `too few applications to check${gi("drive")}`, "Who drives it");
+    else if (o.drive === 1) drive = tile(`<span class="big">One big player</span>`, `${esc(o.top[0].name)} is on ${fmtPct(o.top1, 0)} of the metro's applications${gi("drive")}`, "Who drives it");
+    else if (o.drive === 2) drive = tile(`<span class="big">Two big players</span>`, `${esc(o.top[0].name)} and ${esc(o.top[1].name)} are on ${fmtPct(o.top2, 0)}${gi("drive")}`, "Who drives it");
+    else drive = tile("Many players", `no organization is on more than ${fmtPct(o.top1, 0)}${gi("drive")}`, "Who drives it");
+    $("p-tiles").innerHTML = tile(fmtN(sel.apps), `applications in ${areaLower()}${gi("apps")}`) +
+      tile(fmtPct(sel.share), `of US ${areaLower()} applications${gi("share_us")}`) +
+      tile(fmtLQ(sel.lq), `specialization in ${areaLower()}: ${lqWord(sel.lq)}${gi("lq")}`) + drive;
+  }
+  // LQ bars, 7 invention areas: all blue, darker above the US average (LQ > 1)
+  const rows = fc.slice();
+  const narrow = $("p-lq").clientWidth < 560;   // phones: no room for "· fewer than 20 applications" after the bar
+  Plotly.react("p-lq", [{ type: "bar", orientation: "h", y: rows.map(c => c.name), x: rows.map(c => c.lq || 0),
+      marker: { color: rows.map(c => c.lq > 1 ? C.blue : C.blueLight) },
+      text: rows.map(c => c.apps > 0 ? `${fmtLQ(c.lq)}${c.small && !narrow ? ` · fewer than ${MIN} applications` : ""}` : "no applications"), textposition: "outside", cliponaxis: false,
+      textfont: { family: "Nunito, sans-serif", size: 11, color: rows.map(c => c.small ? C.greySoft : C.ink) },
+      hovertext: rows.map(c => c.apps > 0
+        ? `<b>${esc(c.name)}</b><br>${fmtN(c.apps)} applications · US share ${fmtPct(c.share)}<br>LQ ${fmtLQ(c.lq)}: ${c.small ? "fewer than " + MIN + " applications" : lqWord(c.lq)}`
+        : `<b>${esc(c.name)}</b><br>No applications`),
+      hoverinfo: "text" }], {
+    font: FONT, height: 300, margin: { l: 10, r: 60, t: 4, b: 40 }, paper_bgcolor: "#fff", plot_bgcolor: "#fff", bargap: 0.3,
+    yaxis: { autorange: "reversed", automargin: true, tickfont: FONT, fixedrange: true, showgrid: false },
+    xaxis: { title: { text: "LQ (1 = US average)" }, showgrid: false, zeroline: true, zerolinecolor: C.border, zerolinewidth: 1,
+             rangemode: "tozero", fixedrange: true, range: [0, Math.max(2, ...rows.map(c => c.lq || 0)) * 1.4] },
+    shapes: [{ type: "line", x0: 1, x1: 1, yref: "paper", y0: 0, y1: 1, line: { color: C.greySoft, width: 1, dash: "dot" } }],
+    hoverlabel: HOVERLABEL }, PLOT_CFG);
+  axisInfo("p-lq", { x: "lq" });
+  $("p-lq-sub").textContent = `Specialization of ${short} in each invention area. Dark blue = above the US average (dotted line, LQ 1); values in grey (fewer than ${MIN} applications) might be less reliable.`;
+  if (!none) { renderOrgs(r, o); renderSubTable(r); }
+}
+function renderOrgs(r, o) {
+  $("p-org-title").innerHTML = `Top ${D.meta.top_orgs} organizations in ${esc(areaLower())}${gi("orgs")}`;
+  // shown when the metro has at least one named organization in the area
+  $("p-orgs-col").hidden = !o || !o.top.length;
+  if (!o || !o.top.length) return;
+  $("p-org-sub").textContent = `Share of the metro's ${fmtN(o.apps)} ${areaLower()} applications · ${fmtPct(o.noOrg, 0)} list no organization` +
+    (o.drive === -1 ? ` · fewer than ${MIN} applications, so who drives it is not checked` : "");
+  $("p-orgs").innerHTML = `<thead><tr><th>#</th><th>Organization</th><th class="num">Applications${gi("apps")}</th><th class="num">Share of the metro</th></tr></thead><tbody>` +
+    o.top.map((x, i) => `<tr><td class="num">${i + 1}</td><td class="stub">${esc(x.name)}</td><td class="num">${fmtN(x.apps)}</td><td class="num">${fmtPct(x.share)}</td></tr>`).join("") + "</tbody>";
+}
+function renderSubTable(r) {
+  // robotics has no subcategories: its applications by type (main patent class) instead. Every row shows its numbers,
+  // even with 0 applications; rows under MIN applications are grey and the note under the table says why.
+  const robot = S.area === "A1";
+  const items = robot ? D.techs.filter(t => t[2] === "robot_type")
+                      : D.techs.filter(t => t[2] === "subcategory" && t[3] === S.area);
+  $("p-subs-col").hidden = !items.length;
+  $("p-sub-title").innerHTML = robot ? `Robotics by type${gi("robot")}` : `Subcategories of ${esc(areaLower())}`;
+  $("p-sub-sub").textContent = robot ? "Grouped by the main patent class of each application." : "";
+  const pct = x => x === 0 ? "0%" : fmtPct(x);
+  const row = t => {
+    const c = cell(t[0], r), m = c.small ? " muted" : "";
+    const hover = robot ? "" : ` title="${esc((t[5] ? t[5] + "\n" : "") + "Taxonomy code: " + t[0])}"`;
+    return `<tr><td class="num${m}">${robot ? "" : esc(t[6])}</td><td class="stub"${hover}>${esc(t[1])}</td>` +
+      `<td class="num${m}">${fmtN(c.apps)}</td><td class="num${m}">${pct(c.share)}</td><td class="num${m}">${fmtLQ(c.lq)}</td>` +
+      `<td class="${m.trim()}">${lqWord(c.lq)}</td></tr>`;
+  };
+  $("p-subs").innerHTML = `<thead><tr><th>${robot ? "" : "#"}</th><th>${robot ? "Type" : "Subcategory"}</th><th class="num">Applications${gi("apps")}</th><th class="num">US share${gi("share_us")}</th><th class="num">LQ${gi("lq")}</th><th>Compared with the US</th></tr></thead><tbody>` +
+    items.map(row).join("") + "</tbody>";
+  const nSmall = items.filter(t => cell(t[0], r).small).length;
+  $("p-sub-note").innerHTML = nSmall ? `Grey rows: fewer than ${MIN} applications, so their share and specialization might be less reliable${gi("grey")}.` : "";
+}
+
+// ---------- Block 4: methods ----------
+function renderMethods() {
+  const M = D.meta;
+  const names = D.areas.map(f => esc(f[1].replace(/^./, s => s.toLowerCase())));
+  $("methods").innerHTML = `<ul>
+    <li><b>Dated by earliest priority date.</b> An invention counts by the date it was first filed anywhere (${M.window}).</li>
+    <li><b>Counted by where inventors live.</b> An application counts once in each metro where at least one of its inventors lives, by the city they give on the application, which is not necessarily where the company or the plant is. An application with inventors in two metros counts in both, so metro shares can add up to more than 100%.</li>
+    <li><b>Coverage is less complete for the most recent months.</b> Applications usually become public 18 months after they are first filed, and some only when the patent is granted. Inventions first filed in ${M.first_month} have had about ${M.age_first} months to appear (about ${Math.round(100 * M.cov_first)}% of them are visible today); those filed in ${M.last_month} only ${M.age_last} months (about ${Math.round(100 * M.cov_last)}%). So the latest months are slightly under-represented, and metros or invention areas whose applicants publish late may look a little smaller than they are.</li>
+    <li><b>Patents measure patenting, not all R&amp;D.</b> Some industries and firms patent much more than others; trade secrets and software are under-represented.</li>
+    <li><b>Applications are not granted patents.</b> Many will be changed or rejected; they show what is being invented now, not what is protected.</li>
+    <li><b>Metros</b> are Census Metropolitan Statistical Areas (2023 delineation), not micropolitan areas. Inventors in micropolitan areas, rural areas or unmatched cities are not on the map but stay in the US totals.</li>
+    <li><b>Seven invention areas.</b> Applications are classified with Punto Labs' taxonomy of production technologies, which groups patent classes (CPC codes) by what an invention is or does. It is built on the World Intellectual Property Organization's technology classification. The seven areas: ${names.join("; ")}. Each application counts in one area, the one of its main patent class. Specialization (LQ) compares each area with everything a metro invents. Metros with fewer than ${M.min_apps} applications in an area are grey and out of the ranking.</li>
+  </ul>
+  <b>Source:</b> USPTO patent applications (PatentsView pre-grant tables and USPTO weekly application files, published through ${M.last_pub}); Punto Labs taxonomy of production technologies (based on WIPO's technology classification); Census CBSA 2023 delineation.<br>
+  <b>Share your feedback to:</b> <a href="mailto:hello@punto-data.com">hello@punto-data.com</a>`;
+}
+
+// ---------- metro search: combobox (full list on focus, filter as you type, × clears, keyboard) ----------
+const fold = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const CB = { items: [], active: -1 };
+function comboInit() {
+  const input = $("p-search"), list = $("p-list"), clear = $("p-clear");
+  const alpha = D.metros.names.map((n, i) => i).sort((a, b) => D.metros.names[a].localeCompare(D.metros.names[b]));
+  const isOpen = () => !list.hidden;
+  const render = q => {
+    const f = fold(q || "");
+    CB.items = alpha.filter(r => !f || fold(D.metros.names[r]).includes(f));
+    list.innerHTML = CB.items.length
+      ? CB.items.map((r, i) => `<li id="p-opt-${r}" role="option" data-r="${r}" aria-selected="${r === S.metro}" class="${r === S.metro ? "cur" : ""}${i === CB.active ? " act" : ""}">${esc(D.metros.names[r])}</li>`).join("")
+      : `<li class="none" aria-disabled="true">No metro matches</li>`;
+    setActive(CB.active);
+  };
+  const setActive = i => {
+    CB.active = i;
+    list.querySelectorAll("li.act").forEach(li => li.classList.remove("act"));
+    const li = i >= 0 ? $("p-opt-" + CB.items[i]) : null;
+    if (li) { li.classList.add("act"); li.scrollIntoView({ block: "nearest" }); input.setAttribute("aria-activedescendant", li.id); }
+    else input.removeAttribute("aria-activedescendant");
+  };
+  const open = q => {
+    list.hidden = false; input.setAttribute("aria-expanded", "true");
+    CB.active = -1; render(q);
+    setActive(q ? (CB.items.length ? 0 : -1) : CB.items.indexOf(S.metro));
+  };
+  const close = restore => {
+    list.hidden = true; input.setAttribute("aria-expanded", "false"); setActive(-1);
+    if (restore) input.value = S.metro !== null ? D.metros.names[S.metro] : "";
+    clear.hidden = !input.value;
+  };
+  const pick = r => { input.value = D.metros.names[r]; close(false); if (r !== S.metro) openMetro(r, false); };
+  input.addEventListener("focus", () => { input.select(); if (!isOpen()) open(""); });
+  input.addEventListener("click", () => { if (!isOpen()) open(""); });
+  input.addEventListener("input", () => { clear.hidden = !input.value; open(input.value); });
+  input.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!isOpen()) { open(""); return; }
+      const n = CB.items.length; if (!n) return;
+      setActive(e.key === "ArrowDown" ? Math.min(n - 1, CB.active + 1) : Math.max(0, CB.active - 1));
+    } else if (e.key === "Enter") {
+      if (isOpen() && CB.active >= 0) { e.preventDefault(); pick(CB.items[CB.active]); }
+    } else if (e.key === "Escape") {
+      if (isOpen()) { e.preventDefault(); e.stopPropagation(); close(true); input.select(); }
+    }
+  });
+  input.addEventListener("blur", () => { if (isOpen()) close(true); });
+  list.addEventListener("mousedown", e => e.preventDefault());   // keep focus in the box while picking
+  list.addEventListener("mousemove", e => { const li = e.target.closest("li[data-r]"); if (li) { const i = CB.items.indexOf(+li.dataset.r); if (i !== CB.active) setActive(i); } });
+  list.addEventListener("click", e => { const li = e.target.closest("li[data-r]"); if (li) pick(+li.dataset.r); });
+  clear.addEventListener("mousedown", e => e.preventDefault());
+  clear.addEventListener("click", () => { input.value = ""; clear.hidden = true; input.focus(); open(""); });
+  window.comboSync = () => { if (document.activeElement !== input) { input.value = S.metro !== null ? D.metros.names[S.metro] : ""; clear.hidden = !input.value; } };
+}
+function setArea(code) {
+  S.area = code; S.hover = null; renderAll(); if (S.metro !== null) flashArea();
+}
+
+// ---------- render + wiring ----------
+function renderAll() {
+  renderFilters(); renderMap(); renderRank(); renderProfile();
+}
+function bindPlotEvents() {
+  const onClick = e => { const p = e.points && e.points[0]; if (p && p.customdata !== undefined) openMetro(p.customdata, true); };
+  const onHover = e => { const p = e.points && e.points[0]; if (p && p.customdata !== undefined) setHover(p.customdata); };
+  for (const id of ["m-chart", "rank-chart"]) {
+    const gd = $(id);
+    gd.on("plotly_click", onClick); gd.on("plotly_hover", onHover); gd.on("plotly_unhover", () => setHover(null));
+  }
+}
+async function main() {
+  D = await unpack("data-b64");
+  MIN = D.meta.min_apps;
+  D.techs.forEach((t, i) => { TIDX[t[0]] = i; });
+  glossaryInit(D.meta);
+  glossaryFill();
+  $("subtitle-t").textContent = `Patent applications first filed ${D.meta.window}, by invention area and where the inventors live`;
+  // invention areas in display order (1 = most US applications); the default is the first
+  S.area = D.areas[0][0];
+  $("f-area").innerHTML = D.areas.map(f => `<option value="${f[0]}">${esc(f[2])}. ${esc(f[1])}</option>`).join("");
+  $("f-area").value = S.area;
+  $("f-area").onchange = e => setArea(e.target.value);
+  $("p-none").addEventListener("click", e => {
+    const a = e.target.closest("a[data-area]"); if (!a) return;
+    e.preventDefault(); $("f-area").value = a.dataset.area; setArea(a.dataset.area);
+  });
+  $("f-measure").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    S.measure = b.dataset.v; S.hover = null; renderAll();
+  });
+  comboInit();
+  $("loading").remove();
+  renderMethods();
+  renderAll();
+  bindPlotEvents();
+  // height of the frozen filter bar, so a profile opened from the map is not hidden under it
+  const setFH = () => document.documentElement.style.setProperty("--fh", $("filters").offsetHeight + "px");
+  setFH(); window.addEventListener("resize", setFH);
+}
+main().catch(err => { $("loading").textContent = "Could not load the data: " + err; console.error(err); });
+</script>
+</body>
+</html>

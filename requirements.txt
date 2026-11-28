@@ -1,0 +1,10 @@
+polars>=1.20        # main data engine (fast, lazy reading of big TSV/parquet files)
+pyarrow>=15         # parquet support + polars <-> pandas conversion
+pandas>=2.1         # only used to read the Census CBSA Excel file
+openpyxl>=3.1       # Excel reader for pandas
+matplotlib>=3.8     # quick charts in the notebook
+ipykernel           # lets VS Code run the notebook
+scikit-learn>=1.4   # CET text classifier
+anthropic>=0.40     # AI labeling of the training sample (needs ANTHROPIC_API_KEY)
+pyalex>=0.15        # OpenAlex client (research layer)
+python-docx>=1.1    # project documents are Word files (docs/*.docx)

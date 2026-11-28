@@ -1,0 +1,321 @@
+comparison,field,period,rank,cbsa_code,cbsa_title,share_pct,frac_apps
+rolling_12m,robotics_automation,2024-05..2025-04,1,41940,"San Jose-Sunnyvale-Santa Clara, CA",13.475476748364725,104.26681096681094
+rolling_12m,robotics_automation,2024-05..2025-04,2,14460,"Boston-Cambridge-Newton, MA-NH",7.825142801129081,60.5472222222222
+rolling_12m,robotics_automation,2024-05..2025-04,3,41860,"San Francisco-Oakland-Fremont, CA",7.726192323966666,59.781590631590625
+rolling_12m,robotics_automation,2024-05..2025-04,4,42660,"Seattle-Tacoma-Bellevue, WA",5.088287719811216,39.370743145743134
+rolling_12m,robotics_automation,2024-05..2025-04,5,36740,"Orlando-Kissimmee-Sanford, FL",4.6687089048414405,36.124242424242425
+rolling_12m,robotics_automation,2024-05..2025-04,6,35620,"New York-Newark-Jersey City, NY-NJ",3.5255940641950576,27.27936507936508
+rolling_12m,robotics_automation,2024-05..2025-04,7,12420,"Austin-Round Rock-San Marcos, TX",3.2996766933217487,25.53132423132423
+rolling_12m,robotics_automation,2024-05..2025-04,8,31080,"Los Angeles-Long Beach-Anaheim, CA",3.182180824575808,24.62219724719724
+rolling_12m,robotics_automation,2024-05..2025-04,9,19820,"Detroit-Warren-Dearborn, MI",3.063445488157994,23.70347985347985
+rolling_12m,robotics_automation,2024-05..2025-04,10,33340,"Milwaukee-Waukesha, WI",2.265449589748753,17.528968253968255
+rolling_12m,robotics_automation,2023-05..2024-04,1,41940,"San Jose-Sunnyvale-Santa Clara, CA",8.589213007970935,58.17845487845487
+rolling_12m,robotics_automation,2023-05..2024-04,2,41860,"San Francisco-Oakland-Fremont, CA",8.28952365282741,56.14852924852925
+rolling_12m,robotics_automation,2023-05..2024-04,3,14460,"Boston-Cambridge-Newton, MA-NH",6.255479415028422,42.37106782106781
+rolling_12m,robotics_automation,2023-05..2024-04,4,33340,"Milwaukee-Waukesha, WI",4.664470718410452,31.594477744477746
+rolling_12m,robotics_automation,2023-05..2024-04,5,19820,"Detroit-Warren-Dearborn, MI",4.325372530984443,29.29761904761905
+rolling_12m,robotics_automation,2023-05..2024-04,6,12420,"Austin-Round Rock-San Marcos, TX",4.306215050046721,29.16785714285714
+rolling_12m,robotics_automation,2023-05..2024-04,7,35620,"New York-Newark-Jersey City, NY-NJ",3.963436214030126,26.846067821067823
+rolling_12m,robotics_automation,2023-05..2024-04,8,17410,"Cleveland, OH",3.3234609822059036,22.51123876123876
+rolling_12m,robotics_automation,2023-05..2024-04,9,42660,"Seattle-Tacoma-Bellevue, WA",2.995480123381207,20.289682539682538
+rolling_12m,robotics_automation,2023-05..2024-04,10,31080,"Los Angeles-Long Beach-Anaheim, CA",2.9235956306882924,19.802777777777777
+rolling_12m,additive_mfg,2024-05..2025-04,1,31080,"Los Angeles-Long Beach-Anaheim, CA",6.545035869276414,10.557142857142857
+rolling_12m,additive_mfg,2024-05..2025-04,2,41860,"San Francisco-Oakland-Fremont, CA",5.202029148092384,8.390873015873016
+rolling_12m,additive_mfg,2024-05..2025-04,3,17140,"Cincinnati, OH-KY-IN",4.567059309774747,7.366666666666666
+rolling_12m,additive_mfg,2024-05..2025-04,4,42660,"Seattle-Tacoma-Bellevue, WA",4.422401322587311,7.133333333333333
+rolling_12m,additive_mfg,2024-05..2025-04,5,41740,"San Diego-Chula Vista-Carlsbad, CA",3.609069170135506,5.821428571428571
+rolling_12m,additive_mfg,2024-05..2025-04,6,25540,"Hartford-West Hartford-East Hartford, CT",3.4924571192395115,5.633333333333333
+rolling_12m,additive_mfg,2024-05..2025-04,7,12420,"Austin-Round Rock-San Marcos, TX",3.316800991940483,5.35
+rolling_12m,additive_mfg,2024-05..2025-04,8,10580,"Albany-Schenectady-Troy, NY",3.1928084314941105,5.15
+rolling_12m,additive_mfg,2024-05..2025-04,9,39580,"Raleigh-Cary, NC",3.173619106663123,5.119047619047619
+rolling_12m,additive_mfg,2024-05..2025-04,10,14460,"Boston-Cambridge-Newton, MA-NH",3.102766214979482,5.004761904761905
+rolling_12m,additive_mfg,2023-05..2024-04,1,25540,"Hartford-West Hartford-East Hartford, CT",6.830248932322728,16.90714285714286
+rolling_12m,additive_mfg,2023-05..2024-04,2,14460,"Boston-Cambridge-Newton, MA-NH",6.699434419606787,16.583333333333332
+rolling_12m,additive_mfg,2023-05..2024-04,3,19820,"Detroit-Warren-Dearborn, MI",5.0394192395269695,12.474242424242425
+rolling_12m,additive_mfg,2023-05..2024-04,4,41860,"San Francisco-Oakland-Fremont, CA",4.8949636412604365,12.116666666666667
+rolling_12m,additive_mfg,2023-05..2024-04,5,26900,"Indianapolis-Carmel-Greenwood, IN",4.511176945865877,11.166666666666666
+rolling_12m,additive_mfg,2023-05..2024-04,6,41740,"San Diego-Chula Vista-Carlsbad, CA",4.407294832826747,10.90952380952381
+rolling_12m,additive_mfg,2023-05..2024-04,7,41940,"San Jose-Sunnyvale-Santa Clara, CA",3.9417490669847255,9.757142857142856
+rolling_12m,additive_mfg,2023-05..2024-04,8,28940,"Knoxville, TN",3.8407525681966828,9.507142857142856
+rolling_12m,additive_mfg,2023-05..2024-04,9,17140,"Cincinnati, OH-KY-IN",3.815219254217369,9.443939393939393
+rolling_12m,additive_mfg,2023-05..2024-04,10,31080,"Los Angeles-Long Beach-Anaheim, CA",3.79746835443038,9.4
+rolling_12m,machine_tools_forming_joining,2024-05..2025-04,1,16980,"Chicago-Naperville-Elgin, IL-IN",4.570687008778618,30.619047619047613
+rolling_12m,machine_tools_forming_joining,2024-05..2025-04,2,33340,"Milwaukee-Waukesha, WI",4.419811687221347,29.60833333333334
+rolling_12m,machine_tools_forming_joining,2024-05..2025-04,3,41940,"San Jose-Sunnyvale-Santa Clara, CA",4.063372100573521,27.220543345543337
+rolling_12m,machine_tools_forming_joining,2024-05..2025-04,4,19820,"Detroit-Warren-Dearborn, MI",3.6530546545408065,24.4718253968254
+rolling_12m,machine_tools_forming_joining,2024-05..2025-04,5,31080,"Los Angeles-Long Beach-Anaheim, CA",3.2654111114427335,21.875
+rolling_12m,machine_tools_forming_joining,2024-05..2025-04,6,41860,"San Francisco-Oakland-Fremont, CA",2.942207748268643,19.709859584859586
+rolling_12m,machine_tools_forming_joining,2024-05..2025-04,7,11540,"Appleton, WI",2.893465236272686,19.383333333333336
+rolling_12m,machine_tools_forming_joining,2024-05..2025-04,8,19740,"Denver-Aurora-Centennial, CO",2.8884893717219153,19.35
+rolling_12m,machine_tools_forming_joining,2024-05..2025-04,9,38300,"Pittsburgh, PA",2.609840956878802,17.483333333333334
+rolling_12m,machine_tools_forming_joining,2024-05..2025-04,10,14460,"Boston-Cambridge-Newton, MA-NH",2.5204531044131873,16.884523809523817
+rolling_12m,machine_tools_forming_joining,2023-05..2024-04,1,41940,"San Jose-Sunnyvale-Santa Clara, CA",5.029874415727132,35.908333333333324
+rolling_12m,machine_tools_forming_joining,2023-05..2024-04,2,16980,"Chicago-Naperville-Elgin, IL-IN",4.514819366647934,32.23134920634921
+rolling_12m,machine_tools_forming_joining,2023-05..2024-04,3,31080,"Los Angeles-Long Beach-Anaheim, CA",4.051625569542715,28.92460317460317
+rolling_12m,machine_tools_forming_joining,2023-05..2024-04,4,19820,"Detroit-Warren-Dearborn, MI",3.9163305134819804,27.95873015873016
+rolling_12m,machine_tools_forming_joining,2023-05..2024-04,5,33340,"Milwaukee-Waukesha, WI",3.784037073291123,27.01428571428572
+rolling_12m,machine_tools_forming_joining,2023-05..2024-04,6,42660,"Seattle-Tacoma-Bellevue, WA",3.6040512920566687,25.72936507936508
+rolling_12m,machine_tools_forming_joining,2023-05..2024-04,7,14460,"Boston-Cambridge-Newton, MA-NH",3.036968234566275,21.68095238095238
+rolling_12m,machine_tools_forming_joining,2023-05..2024-04,8,11540,"Appleton, WI",2.8515350763827865,20.357142857142858
+rolling_12m,machine_tools_forming_joining,2023-05..2024-04,9,25540,"Hartford-West Hartford-East Hartford, CT",2.250211363784171,16.064285714285717
+rolling_12m,machine_tools_forming_joining,2023-05..2024-04,10,41860,"San Francisco-Oakland-Fremont, CA",2.0514376906234526,14.645238095238096
+rolling_12m,material_handling,2024-05..2025-04,1,36780,"Oshkosh-Neenah, WI",5.461586839230743,19.999999999999996
+rolling_12m,material_handling,2024-05..2025-04,2,12060,"Atlanta-Sandy Springs-Roswell, GA",4.426486095414633,16.209523809523816
+rolling_12m,material_handling,2024-05..2025-04,3,14460,"Boston-Cambridge-Newton, MA-NH",4.379347399480796,16.036904761904765
+rolling_12m,material_handling,2024-05..2025-04,4,16980,"Chicago-Naperville-Elgin, IL-IN",3.92779120188011,14.383333333333333
+rolling_12m,material_handling,2024-05..2025-04,5,16740,"Charlotte-Concord-Gastonia, NC-SC",3.297758148640278,12.076190476190476
+rolling_12m,material_handling,2024-05..2025-04,6,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",2.981116149746781,10.916666666666666
+rolling_12m,material_handling,2024-05..2025-04,7,17140,"Cincinnati, OH-KY-IN",2.5752899054428298,9.430555555555555
+rolling_12m,material_handling,2024-05..2025-04,8,24340,"Grand Rapids-Wyoming-Kentwood, MI",2.3894442421634503,8.75
+rolling_12m,material_handling,2024-05..2025-04,9,26420,"Houston-Pasadena-The Woodlands, TX",2.116364900201913,7.75
+rolling_12m,material_handling,2024-05..2025-04,10,42660,"Seattle-Tacoma-Bellevue, WA",2.0920911809164435,7.661111111111111
+rolling_12m,material_handling,2023-05..2024-04,1,19100,"Dallas-Fort Worth-Arlington, TX",5.586649097306181,19.583333333333332
+rolling_12m,material_handling,2023-05..2024-04,2,14460,"Boston-Cambridge-Newton, MA-NH",4.497036999108643,15.763827838827838
+rolling_12m,material_handling,2023-05..2024-04,3,36780,"Oshkosh-Neenah, WI",3.9938597802018667,14.0
+rolling_12m,material_handling,2023-05..2024-04,4,12060,"Atlanta-Sandy Springs-Roswell, GA",2.87652996074063,10.083333333333332
+rolling_12m,material_handling,2023-05..2024-04,5,41860,"San Francisco-Oakland-Fremont, CA",2.762419681306291,9.683333333333334
+rolling_12m,material_handling,2023-05..2024-04,6,17140,"Cincinnati, OH-KY-IN",2.553217502343336,8.95
+rolling_12m,material_handling,2023-05..2024-04,7,31080,"Los Angeles-Long Beach-Anaheim, CA",2.505671552579028,8.783333333333333
+rolling_12m,material_handling,2023-05..2024-04,8,33340,"Milwaukee-Waukesha, WI",2.4605029003029353,8.625
+rolling_12m,material_handling,2023-05..2024-04,9,19820,"Detroit-Warren-Dearborn, MI",2.393938570632904,8.391666666666666
+rolling_12m,material_handling,2023-05..2024-04,10,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",2.3535245133332428,8.25
+rolling_12m,semiconductor_fab,2024-05..2025-04,1,41940,"San Jose-Sunnyvale-Santa Clara, CA",24.417046502349727,161.98921356421374
+rolling_12m,semiconductor_fab,2024-05..2025-04,2,10580,"Albany-Schenectady-Troy, NY",11.858866703327514,78.67489177489176
+rolling_12m,semiconductor_fab,2024-05..2025-04,3,38060,"Phoenix-Mesa-Chandler, AZ",8.36731748651414,55.51102092352093
+rolling_12m,semiconductor_fab,2024-05..2025-04,4,41860,"San Francisco-Oakland-Fremont, CA",7.858625052738715,52.13621933621932
+rolling_12m,semiconductor_fab,2024-05..2025-04,5,12420,"Austin-Round Rock-San Marcos, TX",5.765938566482378,38.25277777777778
+rolling_12m,semiconductor_fab,2024-05..2025-04,6,14460,"Boston-Cambridge-Newton, MA-NH",5.714144645277979,37.90916305916306
+rolling_12m,semiconductor_fab,2024-05..2025-04,7,38900,"Portland-Vancouver-Hillsboro, OR-WA",4.340901553540314,28.798701298701296
+rolling_12m,semiconductor_fab,2024-05..2025-04,8,14260,"Boise City, ID",2.567477691501702,17.033333333333335
+rolling_12m,semiconductor_fab,2024-05..2025-04,9,41180,"St. Louis, MO-IL",1.6896400575328505,11.20952380952381
+rolling_12m,semiconductor_fab,2024-05..2025-04,10,39580,"Raleigh-Cary, NC",1.6167859938796707,10.726190476190474
+rolling_12m,semiconductor_fab,2023-05..2024-04,1,41940,"San Jose-Sunnyvale-Santa Clara, CA",31.959351641627336,256.7237012987016
+rolling_12m,semiconductor_fab,2023-05..2024-04,2,10580,"Albany-Schenectady-Troy, NY",14.623391488439905,117.46706349206349
+rolling_12m,semiconductor_fab,2023-05..2024-04,3,38060,"Phoenix-Mesa-Chandler, AZ",7.889715940023442,63.376663614163604
+rolling_12m,semiconductor_fab,2023-05..2024-04,4,41860,"San Francisco-Oakland-Fremont, CA",7.182474194713909,57.69551837051835
+rolling_12m,semiconductor_fab,2023-05..2024-04,5,12420,"Austin-Round Rock-San Marcos, TX",4.7731611120002135,38.34194139194139
+rolling_12m,semiconductor_fab,2023-05..2024-04,6,14460,"Boston-Cambridge-Newton, MA-NH",4.742381829090348,38.09469696969697
+rolling_12m,semiconductor_fab,2023-05..2024-04,7,38900,"Portland-Vancouver-Hillsboro, OR-WA",4.0785367066612555,32.76214896214895
+rolling_12m,semiconductor_fab,2023-05..2024-04,8,31080,"Los Angeles-Long Beach-Anaheim, CA",1.6842534707612518,13.52930402930403
+rolling_12m,semiconductor_fab,2023-05..2024-04,9,19100,"Dallas-Fort Worth-Arlington, TX",1.2023590720706543,9.658333333333333
+rolling_12m,semiconductor_fab,2023-05..2024-04,10,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",1.09758058520341,8.816666666666666
+rolling_12m,semiconductor_fab_v3,2024-05..2025-04,1,41940,"San Jose-Sunnyvale-Santa Clara, CA",25.047890160872942,208.55911588411604
+rolling_12m,semiconductor_fab_v3,2024-05..2025-04,2,10580,"Albany-Schenectady-Troy, NY",12.956029597040764,107.87727272727273
+rolling_12m,semiconductor_fab_v3,2024-05..2025-04,3,38060,"Phoenix-Mesa-Chandler, AZ",7.934767571742786,66.06816378066375
+rolling_12m,semiconductor_fab_v3,2024-05..2025-04,4,41860,"San Francisco-Oakland-Fremont, CA",7.650738713723864,63.703221778221774
+rolling_12m,semiconductor_fab_v3,2024-05..2025-04,5,12420,"Austin-Round Rock-San Marcos, TX",5.194646238970442,43.25277777777778
+rolling_12m,semiconductor_fab_v3,2024-05..2025-04,6,14460,"Boston-Cambridge-Newton, MA-NH",4.973228638617318,41.40916305916306
+rolling_12m,semiconductor_fab_v3,2024-05..2025-04,7,38900,"Portland-Vancouver-Hillsboro, OR-WA",4.822058123809365,40.150454692366445
+rolling_12m,semiconductor_fab_v3,2024-05..2025-04,8,14260,"Boise City, ID",3.271716374387202,27.241666666666664
+rolling_12m,semiconductor_fab_v3,2024-05..2025-04,9,19100,"Dallas-Fort Worth-Arlington, TX",2.6435281483271327,22.011111111111113
+rolling_12m,semiconductor_fab_v3,2024-05..2025-04,10,12060,"Atlanta-Sandy Springs-Roswell, GA",1.595324533733007,13.283333333333333
+rolling_12m,semiconductor_fab_v3,2023-05..2024-04,1,41940,"San Jose-Sunnyvale-Santa Clara, CA",30.316333343822098,280.3137806637815
+rolling_12m,semiconductor_fab_v3,2023-05..2024-04,2,10580,"Albany-Schenectady-Troy, NY",16.75510119560964,154.9226190476191
+rolling_12m,semiconductor_fab_v3,2023-05..2024-04,3,38060,"Phoenix-Mesa-Chandler, AZ",7.395033245089445,68.37666361416359
+rolling_12m,semiconductor_fab_v3,2023-05..2024-04,4,41860,"San Francisco-Oakland-Fremont, CA",7.00073569586091,64.73087190587188
+rolling_12m,semiconductor_fab_v3,2023-05..2024-04,5,14460,"Boston-Cambridge-Newton, MA-NH",4.579639094576752,42.344696969696955
+rolling_12m,semiconductor_fab_v3,2023-05..2024-04,6,12420,"Austin-Round Rock-San Marcos, TX",4.41711394536131,40.84194139194138
+rolling_12m,semiconductor_fab_v3,2023-05..2024-04,7,38900,"Portland-Vancouver-Hillsboro, OR-WA",4.267231972020652,39.456088356088365
+rolling_12m,semiconductor_fab_v3,2023-05..2024-04,8,31080,"Los Angeles-Long Beach-Anaheim, CA",1.5353143849691036,14.195970695970697
+rolling_12m,semiconductor_fab_v3,2023-05..2024-04,9,19100,"Dallas-Fort Worth-Arlington, TX",1.469958046261768,13.591666666666665
+rolling_12m,semiconductor_fab_v3,2023-05..2024-04,10,14260,"Boise City, ID",1.2415525479637586,11.479761904761906
+rolling_12m,drones,2024-05..2025-04,1,41940,"San Jose-Sunnyvale-Santa Clara, CA",21.871499439910387,13.016666666666667
+rolling_12m,drones,2024-05..2025-04,2,41860,"San Francisco-Oakland-Fremont, CA",13.283458686723208,7.905555555555555
+rolling_12m,drones,2024-05..2025-04,3,42100,"Santa Cruz-Watsonville, CA",5.363524830639569,3.192063492063492
+rolling_12m,drones,2024-05..2025-04,4,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",5.040806529044647,3.0
+rolling_12m,drones,2024-05..2025-04,5,42020,"San Luis Obispo-Paso Robles, CA",4.620739318290926,2.75
+rolling_12m,drones,2024-05..2025-04,6,35620,"New York-Newark-Jersey City, NY-NJ",3.696591454632741,2.2
+rolling_12m,drones,2024-05..2025-04,7,14860,"Bridgeport-Stamford-Danbury, CT",3.080492878860617,1.8333333333333333
+rolling_12m,drones,2024-05..2025-04,8,12420,"Austin-Round Rock-San Marcos, TX",1.9203072491598652,1.1428571428571428
+rolling_12m,drones,2024-05..2025-04,9,12060,"Atlanta-Sandy Springs-Roswell, GA",1.6802688430148822,1.0
+rolling_12m,drones,2024-05..2025-04,10,41500,"Salinas, CA",1.6802688430148822,1.0
+rolling_12m,drones,2023-05..2024-04,1,41860,"San Francisco-Oakland-Fremont, CA",13.832199546485263,6.777777777777778
+rolling_12m,drones,2023-05..2024-04,2,41940,"San Jose-Sunnyvale-Santa Clara, CA",10.453514739229025,5.122222222222222
+rolling_12m,drones,2023-05..2024-04,3,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",9.523809523809526,4.666666666666666
+rolling_12m,drones,2023-05..2024-04,4,41740,"San Diego-Chula Vista-Carlsbad, CA",4.081632653061225,2.0
+rolling_12m,drones,2023-05..2024-04,5,19100,"Dallas-Fort Worth-Arlington, TX",4.081632653061225,2.0
+rolling_12m,drones,2023-05..2024-04,6,16980,"Chicago-Naperville-Elgin, IL-IN",4.081632653061225,2.0
+rolling_12m,drones,2023-05..2024-04,7,13980,"Blacksburg-Christiansburg-Radford, VA",3.4013605442176873,1.6666666666666665
+rolling_12m,drones,2023-05..2024-04,8,38060,"Phoenix-Mesa-Chandler, AZ",3.316326530612245,1.625
+rolling_12m,drones,2023-05..2024-04,9,12580,"Baltimore-Columbia-Towson, MD",3.2653061224489806,1.6
+rolling_12m,drones,2023-05..2024-04,10,19820,"Detroit-Warren-Dearborn, MI",3.0612244897959187,1.5
+rolling_12m,batteries,2024-05..2025-04,1,19820,"Detroit-Warren-Dearborn, MI",30.17524638163083,299.3317460317462
+rolling_12m,batteries,2024-05..2025-04,2,41940,"San Jose-Sunnyvale-Santa Clara, CA",6.238318134337538,61.88273115773115
+rolling_12m,batteries,2024-05..2025-04,3,14460,"Boston-Cambridge-Newton, MA-NH",5.5610224302423035,55.16410811410812
+rolling_12m,batteries,2024-05..2025-04,4,41860,"San Francisco-Oakland-Fremont, CA",5.447505492369506,54.03804528804528
+rolling_12m,batteries,2024-05..2025-04,5,11460,"Ann Arbor, MI",4.878941417711992,48.398015873015865
+rolling_12m,batteries,2024-05..2025-04,6,31080,"Los Angeles-Long Beach-Anaheim, CA",3.9084606695301094,38.77106227106227
+rolling_12m,batteries,2024-05..2025-04,7,41740,"San Diego-Chula Vista-Carlsbad, CA",1.7537114765221917,17.396428571428572
+rolling_12m,batteries,2024-05..2025-04,8,16980,"Chicago-Naperville-Elgin, IL-IN",1.5898973271036745,15.771428571428572
+rolling_12m,batteries,2024-05..2025-04,9,19740,"Denver-Aurora-Centennial, CO",1.5861770057615687,15.73452380952381
+rolling_12m,batteries,2024-05..2025-04,10,42660,"Seattle-Tacoma-Bellevue, WA",1.486088360622343,14.741666666666667
+rolling_12m,batteries,2023-05..2024-04,1,19820,"Detroit-Warren-Dearborn, MI",36.62899742689333,428.5848124098131
+rolling_12m,batteries,2023-05..2024-04,2,41940,"San Jose-Sunnyvale-Santa Clara, CA",7.664184122423596,89.67629870129863
+rolling_12m,batteries,2023-05..2024-04,3,11460,"Ann Arbor, MI",5.3392896965077075,62.473412698412695
+rolling_12m,batteries,2023-05..2024-04,4,41860,"San Francisco-Oakland-Fremont, CA",4.9304235730699295,57.68939393939394
+rolling_12m,batteries,2023-05..2024-04,5,14460,"Boston-Cambridge-Newton, MA-NH",4.406500358740227,51.559126984127005
+rolling_12m,batteries,2023-05..2024-04,6,31080,"Los Angeles-Long Beach-Anaheim, CA",2.676817802912732,31.32063492063491
+rolling_12m,batteries,2023-05..2024-04,7,16980,"Chicago-Naperville-Elgin, IL-IN",2.601391556286974,30.438095238095237
+rolling_12m,batteries,2023-05..2024-04,8,41740,"San Diego-Chula Vista-Carlsbad, CA",1.945990380008739,22.76944444444445
+rolling_12m,batteries,2023-05..2024-04,9,37900,"Peoria, IL",1.8995950988108796,22.2265873015873
+rolling_12m,batteries,2023-05..2024-04,10,19430,"Dayton-Kettering-Beavercreek, OH",1.4002014470283688,16.383333333333333
+same_months,robotics_automation,2025-01..2025-04,1,41940,"San Jose-Sunnyvale-Santa Clara, CA",11.355216328005902,30.917460317460318
+same_months,robotics_automation,2025-01..2025-04,2,41860,"San Francisco-Oakland-Fremont, CA",10.816546039111895,29.45079365079365
+same_months,robotics_automation,2025-01..2025-04,3,14460,"Boston-Cambridge-Newton, MA-NH",8.15831892895557,22.21309523809524
+same_months,robotics_automation,2025-01..2025-04,4,12420,"Austin-Round Rock-San Marcos, TX",4.0767546864023645,11.1
+same_months,robotics_automation,2025-01..2025-04,5,42660,"Seattle-Tacoma-Bellevue, WA",3.7033582361462924,10.083333333333334
+same_months,robotics_automation,2025-01..2025-04,6,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",3.6080415778842037,9.823809523809524
+same_months,robotics_automation,2025-01..2025-04,7,19820,"Detroit-Warren-Dearborn, MI",3.525841890942586,9.6
+same_months,robotics_automation,2025-01..2025-04,8,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",3.4891143712452672,9.5
+same_months,robotics_automation,2025-01..2025-04,9,35620,"New York-Newark-Jersey City, NY-NJ",2.9125506096476785,7.93015873015873
+same_months,robotics_automation,2025-01..2025-04,10,33340,"Milwaukee-Waukesha, WI",2.6471505565968165,7.207539682539682
+same_months,robotics_automation,2024-01..2024-04,1,41940,"San Jose-Sunnyvale-Santa Clara, CA",11.060248080330775,23.77777777777778
+same_months,robotics_automation,2024-01..2024-04,2,41860,"San Francisco-Oakland-Fremont, CA",9.837532889437792,21.1491341991342
+same_months,robotics_automation,2024-01..2024-04,3,14460,"Boston-Cambridge-Newton, MA-NH",6.129651506202008,13.177777777777777
+same_months,robotics_automation,2024-01..2024-04,4,35620,"New York-Newark-Jersey City, NY-NJ",4.8183865381517474,10.358766233766234
+same_months,robotics_automation,2024-01..2024-04,5,19820,"Detroit-Warren-Dearborn, MI",4.511961015948021,9.7
+same_months,robotics_automation,2024-01..2024-04,6,38900,"Portland-Vancouver-Hillsboro, OR-WA",3.9847903130537508,8.566666666666666
+same_months,robotics_automation,2024-01..2024-04,7,12420,"Austin-Round Rock-San Marcos, TX",3.4731246308328414,7.466666666666667
+same_months,robotics_automation,2024-01..2024-04,8,42660,"Seattle-Tacoma-Bellevue, WA",3.403352037802717,7.316666666666666
+same_months,robotics_automation,2024-01..2024-04,9,33340,"Milwaukee-Waukesha, WI",2.7591889061912687,5.931818181818182
+same_months,robotics_automation,2024-01..2024-04,10,19100,"Dallas-Fort Worth-Arlington, TX",2.383896928529238,5.125
+same_months,additive_mfg,2025-01..2025-04,1,41860,"San Francisco-Oakland-Fremont, CA",8.072387149247662,4.726190476190476
+same_months,additive_mfg,2025-01..2025-04,2,31080,"Los Angeles-Long Beach-Anaheim, CA",6.8320455469703125,4.0
+same_months,additive_mfg,2025-01..2025-04,3,12420,"Austin-Round Rock-San Marcos, TX",5.721838145587637,3.35
+same_months,additive_mfg,2025-01..2025-04,4,39580,"Raleigh-Cary, NC",5.124034160227735,3.0
+same_months,additive_mfg,2025-01..2025-04,5,14460,"Boston-Cambridge-Newton, MA-NH",5.010166734444897,2.9333333333333336
+same_months,additive_mfg,2025-01..2025-04,6,22020,"Fargo, ND-MN",4.184627897519317,2.45
+same_months,additive_mfg,2025-01..2025-04,7,10580,"Albany-Schenectady-Troy, NY",3.843025620170801,2.25
+same_months,additive_mfg,2025-01..2025-04,8,42660,"Seattle-Tacoma-Bellevue, WA",3.4160227734851563,2.0
+same_months,additive_mfg,2025-01..2025-04,9,25540,"Hartford-West Hartford-East Hartford, CT",2.8466856445709636,1.6666666666666665
+same_months,additive_mfg,2025-01..2025-04,10,17140,"Cincinnati, OH-KY-IN",2.8466856445709636,1.6666666666666665
+same_months,additive_mfg,2024-01..2024-04,1,26900,"Indianapolis-Carmel-Greenwood, IN",15.393866506313891,10.666666666666666
+same_months,additive_mfg,2024-01..2024-04,2,17140,"Cincinnati, OH-KY-IN",9.720658175258297,6.73560606060606
+same_months,additive_mfg,2024-01..2024-04,3,41860,"San Francisco-Oakland-Fremont, CA",6.542393265183404,4.533333333333333
+same_months,additive_mfg,2024-01..2024-04,4,41740,"San Diego-Chula Vista-Carlsbad, CA",5.2916416115454,3.6666666666666665
+same_months,additive_mfg,2024-01..2024-04,5,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",4.810583283223091,3.333333333333333
+same_months,additive_mfg,2024-01..2024-04,6,19820,"Detroit-Warren-Dearborn, MI",4.4607226808068665,3.090909090909091
+same_months,additive_mfg,2024-01..2024-04,7,41940,"San Jose-Sunnyvale-Santa Clara, CA",3.4636199639206255,2.4
+same_months,additive_mfg,2024-01..2024-04,8,10580,"Albany-Schenectady-Troy, NY",3.0787733012627787,2.1333333333333333
+same_months,additive_mfg,2024-01..2024-04,9,16980,"Chicago-Naperville-Elgin, IL-IN",3.066746843054721,2.125
+same_months,additive_mfg,2024-01..2024-04,10,31080,"Los Angeles-Long Beach-Anaheim, CA",2.886349969933855,2.0
+same_months,machine_tools_forming_joining,2025-01..2025-04,1,19820,"Detroit-Warren-Dearborn, MI",6.5308351054658305,13.527380952380952
+same_months,machine_tools_forming_joining,2025-01..2025-04,2,16980,"Chicago-Naperville-Elgin, IL-IN",4.691074199666648,9.716666666666667
+same_months,machine_tools_forming_joining,2025-01..2025-04,3,33340,"Milwaukee-Waukesha, WI",4.586470486809587,9.5
+same_months,machine_tools_forming_joining,2025-01..2025-04,4,26900,"Indianapolis-Carmel-Greenwood, IN",4.345077303293293,9.0
+same_months,machine_tools_forming_joining,2025-01..2025-04,5,41860,"San Francisco-Oakland-Fremont, CA",4.000008842241154,8.28525641025641
+same_months,machine_tools_forming_joining,2025-01..2025-04,6,41940,"San Jose-Sunnyvale-Santa Clara, CA",3.4352106885011073,7.115384615384615
+same_months,machine_tools_forming_joining,2025-01..2025-04,7,11540,"Appleton, WI",3.1220185068107362,6.466666666666667
+same_months,machine_tools_forming_joining,2025-01..2025-04,8,31080,"Los Angeles-Long Beach-Anaheim, CA",2.8766021035691707,5.958333333333333
+same_months,machine_tools_forming_joining,2025-01..2025-04,9,38900,"Portland-Vancouver-Hillsboro, OR-WA",2.810064238881987,5.82051282051282
+same_months,machine_tools_forming_joining,2025-01..2025-04,10,25540,"Hartford-West Hartford-East Hartford, CT",2.6754411173055925,5.541666666666667
+same_months,machine_tools_forming_joining,2024-01..2024-04,1,16980,"Chicago-Naperville-Elgin, IL-IN",5.451256654315707,12.592857142857143
+same_months,machine_tools_forming_joining,2024-01..2024-04,2,41940,"San Jose-Sunnyvale-Santa Clara, CA",4.140749406071724,9.56547619047619
+same_months,machine_tools_forming_joining,2024-01..2024-04,3,14460,"Boston-Cambridge-Newton, MA-NH",3.9103928429710324,9.033333333333333
+same_months,machine_tools_forming_joining,2024-01..2024-04,4,25540,"Hartford-West Hartford-East Hartford, CT",3.655815343705391,8.445238095238095
+same_months,machine_tools_forming_joining,2024-01..2024-04,5,33340,"Milwaukee-Waukesha, WI",3.1229547480764968,7.214285714285714
+same_months,machine_tools_forming_joining,2024-01..2024-04,6,31080,"Los Angeles-Long Beach-Anaheim, CA",2.710683494205012,6.261904761904762
+same_months,machine_tools_forming_joining,2024-01..2024-04,7,42660,"Seattle-Tacoma-Bellevue, WA",2.6838858627033657,6.2
+same_months,machine_tools_forming_joining,2024-01..2024-04,8,24860,"Greenville-Anderson-Greer, SC",2.669456368817864,6.166666666666667
+same_months,machine_tools_forming_joining,2024-01..2024-04,9,19820,"Detroit-Warren-Dearborn, MI",2.582879405504852,5.966666666666667
+same_months,machine_tools_forming_joining,2024-01..2024-04,10,38300,"Pittsburgh, PA",2.4674434544208363,5.7
+same_months,material_handling,2025-01..2025-04,1,12060,"Atlanta-Sandy Springs-Roswell, GA",10.940372031468275,12.4
+same_months,material_handling,2025-01..2025-04,2,14460,"Boston-Cambridge-Newton, MA-NH",4.724442530486203,5.354761904761904
+same_months,material_handling,2025-01..2025-04,3,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",3.639438276597309,4.125
+same_months,material_handling,2025-01..2025-04,4,24340,"Grand Rapids-Wyoming-Kentwood, MI",3.5291522682155727,4.0
+same_months,material_handling,2025-01..2025-04,5,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",2.9409602235129766,3.333333333333333
+same_months,material_handling,2025-01..2025-04,6,16740,"Charlotte-Concord-Gastonia, NC-SC",2.71408614912769,3.076190476190476
+same_months,material_handling,2025-01..2025-04,7,17140,"Cincinnati, OH-KY-IN",2.2057201676347327,2.5
+same_months,material_handling,2025-01..2025-04,8,16980,"Chicago-Naperville-Elgin, IL-IN",2.1321961620469083,2.4166666666666665
+same_months,material_handling,2025-01..2025-04,9,37900,"Peoria, IL",2.0586721564590835,2.333333333333333
+same_months,material_handling,2025-01..2025-04,10,41860,"San Francisco-Oakland-Fremont, CA",1.9361321471460433,2.1944444444444446
+same_months,material_handling,2024-01..2024-04,1,36780,"Oshkosh-Neenah, WI",5.85692372054107,7.0
+same_months,material_handling,2024-01..2024-04,2,14460,"Boston-Cambridge-Newton, MA-NH",3.695439966531865,4.416666666666667
+same_months,material_handling,2024-01..2024-04,3,26420,"Houston-Pasadena-The Woodlands, TX",3.625714684144471,4.333333333333333
+same_months,material_handling,2024-01..2024-04,4,12060,"Atlanta-Sandy Springs-Roswell, GA",3.4862641193696837,4.166666666666666
+same_months,material_handling,2024-01..2024-04,5,16980,"Chicago-Naperville-Elgin, IL-IN",3.207362989820109,3.833333333333333
+same_months,material_handling,2024-01..2024-04,6,12420,"Austin-Round Rock-San Marcos, TX",3.0679124250453214,3.6666666666666665
+same_months,material_handling,2024-01..2024-04,7,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",2.7192860131083534,3.25
+same_months,material_handling,2024-01..2024-04,8,17140,"Cincinnati, OH-KY-IN",2.6077255612885235,3.1166666666666667
+same_months,material_handling,2024-01..2024-04,9,24340,"Grand Rapids-Wyoming-Kentwood, MI",2.370659601171385,2.833333333333333
+same_months,material_handling,2024-01..2024-04,10,41860,"San Francisco-Oakland-Fremont, CA",2.0220331892344166,2.4166666666666665
+same_months,semiconductor_fab,2025-01..2025-04,1,41940,"San Jose-Sunnyvale-Santa Clara, CA",19.778511997856217,35.3063492063492
+same_months,semiconductor_fab,2025-01..2025-04,2,10580,"Albany-Schenectady-Troy, NY",13.320685113693523,23.77857142857143
+same_months,semiconductor_fab,2025-01..2025-04,3,41860,"San Francisco-Oakland-Fremont, CA",9.586927442561112,17.113492063492064
+same_months,semiconductor_fab,2025-01..2025-04,4,38060,"Phoenix-Mesa-Chandler, AZ",7.950129530406554,14.191666666666666
+same_months,semiconductor_fab,2025-01..2025-04,5,12420,"Austin-Round Rock-San Marcos, TX",7.218761184489334,12.886111111111111
+same_months,semiconductor_fab,2025-01..2025-04,6,14460,"Boston-Cambridge-Newton, MA-NH",6.259555128379497,11.173845598845599
+same_months,semiconductor_fab,2025-01..2025-04,7,38900,"Portland-Vancouver-Hillsboro, OR-WA",4.785683206962287,8.542857142857143
+same_months,semiconductor_fab,2025-01..2025-04,8,31080,"Los Angeles-Long Beach-Anaheim, CA",2.7543020686669797,4.916666666666666
+same_months,semiconductor_fab,2025-01..2025-04,9,14260,"Boise City, ID",2.3808373813901014,4.25
+same_months,semiconductor_fab,2025-01..2025-04,10,39580,"Raleigh-Cary, NC",2.0073726941132226,3.583333333333333
+same_months,semiconductor_fab,2024-01..2024-04,1,41940,"San Jose-Sunnyvale-Santa Clara, CA",31.49877423030186,84.32453102453098
+same_months,semiconductor_fab,2024-01..2024-04,2,10580,"Albany-Schenectady-Troy, NY",20.13036920648215,53.89047619047619
+same_months,semiconductor_fab,2024-01..2024-04,3,41860,"San Francisco-Oakland-Fremont, CA",8.217188131140013,21.99801587301588
+same_months,semiconductor_fab,2024-01..2024-04,4,12420,"Austin-Round Rock-San Marcos, TX",4.865387679776469,13.025
+same_months,semiconductor_fab,2024-01..2024-04,5,38060,"Phoenix-Mesa-Chandler, AZ",4.627254501591631,12.387499999999998
+same_months,semiconductor_fab,2024-01..2024-04,6,14460,"Boston-Cambridge-Newton, MA-NH",3.400366332821151,9.103030303030303
+same_months,semiconductor_fab,2024-01..2024-04,7,19100,"Dallas-Fort Worth-Arlington, TX",2.80156680217455,7.5
+same_months,semiconductor_fab,2024-01..2024-04,8,38900,"Portland-Vancouver-Hillsboro, OR-WA",2.294616618923918,6.142857142857144
+same_months,semiconductor_fab,2024-01..2024-04,9,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",1.456814737130766,3.9
+same_months,semiconductor_fab,2024-01..2024-04,10,20500,"Durham-Chapel Hill, NC",1.30739784101479,3.5
+same_months,semiconductor_fab_v3,2025-01..2025-04,1,41940,"San Jose-Sunnyvale-Santa Clara, CA",22.651814119114103,56.29126984126984
+same_months,semiconductor_fab_v3,2025-01..2025-04,2,10580,"Albany-Schenectady-Troy, NY",14.709291649034895,36.55357142857143
+same_months,semiconductor_fab_v3,2025-01..2025-04,3,41860,"San Francisco-Oakland-Fremont, CA",8.815195529428673,21.906349206349205
+same_months,semiconductor_fab_v3,2025-01..2025-04,4,38060,"Phoenix-Mesa-Chandler, AZ",7.477522662425846,18.582142857142856
+same_months,semiconductor_fab_v3,2025-01..2025-04,5,12420,"Austin-Round Rock-San Marcos, TX",6.124360447434568,15.219444444444445
+same_months,semiconductor_fab_v3,2025-01..2025-04,6,14460,"Boston-Cambridge-Newton, MA-NH",5.770674904425497,14.340512265512265
+same_months,semiconductor_fab_v3,2025-01..2025-04,7,38900,"Portland-Vancouver-Hillsboro, OR-WA",4.090809275719718,10.165934065934065
+same_months,semiconductor_fab_v3,2025-01..2025-04,8,14260,"Boise City, ID",3.6719335772627404,9.125
+same_months,semiconductor_fab_v3,2025-01..2025-04,9,19100,"Dallas-Fort Worth-Arlington, TX",2.126032774415139,5.283333333333333
+same_months,semiconductor_fab_v3,2025-01..2025-04,10,31080,"Los Angeles-Long Beach-Anaheim, CA",1.9784847585251293,4.916666666666666
+same_months,semiconductor_fab_v3,2024-01..2024-04,1,41940,"San Jose-Sunnyvale-Santa Clara, CA",30.149814667416187,97.4507215007215
+same_months,semiconductor_fab_v3,2024-01..2024-04,2,10580,"Albany-Schenectady-Troy, NY",22.13528606164256,71.54603174603173
+same_months,semiconductor_fab_v3,2024-01..2024-04,3,41860,"San Francisco-Oakland-Fremont, CA",8.290910519527799,26.79801587301587
+same_months,semiconductor_fab_v3,2024-01..2024-04,4,38060,"Phoenix-Mesa-Chandler, AZ",4.4976878978193895,14.537500000000001
+same_months,semiconductor_fab_v3,2024-01..2024-04,5,12420,"Austin-Round Rock-San Marcos, TX",4.18443534431692,13.524999999999999
+same_months,semiconductor_fab_v3,2024-01..2024-04,6,14460,"Boston-Cambridge-Newton, MA-NH",3.177292641436183,10.26969696969697
+same_months,semiconductor_fab_v3,2024-01..2024-04,7,19100,"Dallas-Fort Worth-Arlington, TX",2.9958803882293665,9.683333333333334
+same_months,semiconductor_fab_v3,2024-01..2024-04,8,38900,"Portland-Vancouver-Hillsboro, OR-WA",2.181768626606897,7.051948051948052
+same_months,semiconductor_fab_v3,2024-01..2024-04,9,14260,"Boise City, ID",1.414332516695447,4.571428571428571
+same_months,semiconductor_fab_v3,2024-01..2024-04,10,20500,"Durham-Chapel Hill, NC",1.2375409521085161,4.0
+same_months,drones,2025-01..2025-04,1,41940,"San Jose-Sunnyvale-Santa Clara, CA",13.08943089430894,1.5333333333333332
+same_months,drones,2025-01..2025-04,2,12420,"Austin-Round Rock-San Marcos, TX",9.75609756097561,1.1428571428571428
+same_months,drones,2025-01..2025-04,3,41860,"San Francisco-Oakland-Fremont, CA",9.390243902439023,1.0999999999999999
+same_months,drones,2025-01..2025-04,4,36740,"Orlando-Kissimmee-Sanford, FL",8.536585365853657,1.0
+same_months,drones,2025-01..2025-04,5,12060,"Atlanta-Sandy Springs-Roswell, GA",8.536585365853657,1.0
+same_months,drones,2025-01..2025-04,6,41500,"Salinas, CA",8.536585365853657,1.0
+same_months,drones,2025-01..2025-04,7,41740,"San Diego-Chula Vista-Carlsbad, CA",8.536585365853657,1.0
+same_months,drones,2025-01..2025-04,8,14260,"Boise City, ID",8.536585365853657,1.0
+same_months,drones,2025-01..2025-04,9,24660,"Greensboro-High Point, NC",8.536585365853657,1.0
+same_months,drones,2025-01..2025-04,10,42100,"Santa Cruz-Watsonville, CA",6.097560975609754,0.7142857142857142
+same_months,drones,2024-01..2024-04,1,41860,"San Francisco-Oakland-Fremont, CA",13.978494623655912,2.1666666666666665
+same_months,drones,2024-01..2024-04,2,19100,"Dallas-Fort Worth-Arlington, TX",12.903225806451612,2.0
+same_months,drones,2024-01..2024-04,3,12580,"Baltimore-Columbia-Towson, MD",9.67741935483871,1.5
+same_months,drones,2024-01..2024-04,4,48820,"Willmar, MN",6.451612903225806,1.0
+same_months,drones,2024-01..2024-04,5,13980,"Blacksburg-Christiansburg-Radford, VA",6.451612903225806,1.0
+same_months,drones,2024-01..2024-04,6,31080,"Los Angeles-Long Beach-Anaheim, CA",6.451612903225806,1.0
+same_months,drones,2024-01..2024-04,7,16700,"Charleston-North Charleston, SC",6.451612903225806,1.0
+same_months,drones,2024-01..2024-04,8,16740,"Charlotte-Concord-Gastonia, NC-SC",6.451612903225806,1.0
+same_months,drones,2024-01..2024-04,9,41940,"San Jose-Sunnyvale-Santa Clara, CA",5.376344086021505,0.8333333333333333
+same_months,drones,2024-01..2024-04,10,37100,"Oxnard-Thousand Oaks-Ventura, CA",3.225806451612903,0.5
+same_months,batteries,2025-01..2025-04,1,19820,"Detroit-Warren-Dearborn, MI",31.556860289272205,101.7825396825397
+same_months,batteries,2025-01..2025-04,2,41940,"San Jose-Sunnyvale-Santa Clara, CA",7.433994702597717,23.97738095238095
+same_months,batteries,2025-01..2025-04,3,11460,"Ann Arbor, MI",7.111403402758068,22.936904761904763
+same_months,batteries,2025-01..2025-04,4,41860,"San Francisco-Oakland-Fremont, CA",6.1129944026822605,19.71666666666667
+same_months,batteries,2025-01..2025-04,5,14460,"Boston-Cambridge-Newton, MA-NH",5.964427887840893,19.23748473748474
+same_months,batteries,2025-01..2025-04,6,33340,"Milwaukee-Waukesha, WI",1.970981168356676,6.357142857142857
+same_months,batteries,2025-01..2025-04,7,16980,"Chicago-Naperville-Elgin, IL-IN",1.845487985352693,5.9523809523809526
+same_months,batteries,2025-01..2025-04,8,31080,"Los Angeles-Long Beach-Anaheim, CA",1.7081836792424525,5.5095238095238095
+same_months,batteries,2025-01..2025-04,9,19430,"Dayton-Kettering-Beavercreek, OH",1.6535572348760126,5.333333333333333
+same_months,batteries,2025-01..2025-04,10,28940,"Knoxville, TN",1.6122183040041125,5.2
+same_months,batteries,2024-01..2024-04,1,19820,"Detroit-Warren-Dearborn, MI",34.00534604461637,117.27171717171727
+same_months,batteries,2024-01..2024-04,2,41940,"San Jose-Sunnyvale-Santa Clara, CA",6.4556422968304785,22.263095238095232
+same_months,batteries,2024-01..2024-04,3,14460,"Boston-Cambridge-Newton, MA-NH",6.270153189608213,21.623412698412693
+same_months,batteries,2024-01..2024-04,4,11460,"Ann Arbor, MI",5.838764440863629,20.135714285714283
+same_months,batteries,2024-01..2024-04,5,41860,"San Francisco-Oakland-Fremont, CA",4.121954589898249,14.215079365079367
+same_months,batteries,2024-01..2024-04,6,31080,"Los Angeles-Long Beach-Anaheim, CA",3.099002875750646,10.687301587301587
+same_months,batteries,2024-01..2024-04,7,41740,"San Diego-Chula Vista-Carlsbad, CA",2.945617652470696,10.158333333333335
+same_months,batteries,2024-01..2024-04,8,17410,"Cleveland, OH",2.658063509202433,9.166666666666668
+same_months,batteries,2024-01..2024-04,9,37900,"Peoria, IL",2.409977581676872,8.31111111111111
+same_months,batteries,2024-01..2024-04,10,16980,"Chicago-Naperville-Elgin, IL-IN",2.23346375383633,7.7023809523809526

@@ -1,0 +1,9 @@
+cpc_prefix,mfg_flag,note
+G06F1/,Yes,"Draft (Claude): computer hardware details (housings, power, cooling) - Marti to check"
+G06F30/,Partial,"Draft (Claude): computer-aided design / simulation applied to products - Marti to check"
+G11C,Yes,"Draft (Claude): memory hardware (static stores) - Marti to check"
+G05B19/418,Yes,"Draft (Claude): total factory control / manufacturing systems - Marti to check"
+G16H,No,"Draft (Claude): health informatics is software - Marti to check"
+A63F13/,No,"Draft (Claude): video games - Marti to check"
+C12M,Yes,"Draft (Claude): bioreactors / fermentation apparatus (biomanufacturing equipment) - Marti to check"
+B33Y,Yes,"Draft (Claude): additive manufacturing (explicit, though already Yes via field 29)"
