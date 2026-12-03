@@ -460,6 +460,8 @@ function ranking() {   // US share: every metro with an application; specializat
 }
 const areaName = () => areaRow(S.area)[1];
 const areaLower = () => areaName().replace(/^./, s => s.toLowerCase());
+// "are" when the area name lists several things ("Semiconductors, electronics & sensing"), "is" for a single term
+const areaVerb = () => /&|,|\band\b/.test(areaName()) ? "are" : "is";
 
 // ---------- filter bar ----------
 function renderFilters() {
@@ -521,7 +523,7 @@ function renderMap() {
     hoverlabel: HOVERLABEL };
   Plotly.react("m-chart", traces, lay, PLOT_CFG);
   drawSizeKey(maxP, sizeref);
-  $("m-title").textContent = `Where is ${areaLower()} invented?`;
+  $("m-title").textContent = `Where ${areaVerb()} ${areaLower()} invented?`;
   // interpretation line (computed from the data)
   const top = ranking();
   if (!top.length) $("m-interp").textContent = `No metro has ${MIN}+ applications.`;
